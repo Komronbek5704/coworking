@@ -1,0 +1,2549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coworking Space - Premium Ishxonasi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e57c2 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(123, 87, 194, 0.5), 0 0 40px rgba(123, 87, 194, 0.3);
+        }
+        .futuristic-text {
+            text-shadow: 0 0 10px rgba(123, 87, 194, 0.5);
+        }
+        .tech-grid {
+            background-image: 
+                linear-gradient(rgba(123, 87, 194, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(123, 87, 194, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        .auth-modal {
+            background: linear-gradient(145deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            border: 1px solid rgba(123, 87, 194, 0.3);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 100px rgba(123, 87, 194, 0.1);
+        }
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .pulse-animation {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        /* Responsive improvements */
+        @media (max-width: 768px) {
+            .container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            
+            .tech-grid {
+                background-size: 25px 25px;
+            }
+            
+            .neon-glow {
+                box-shadow: 0 0 10px rgba(123, 87, 194, 0.3), 0 0 20px rgba(123, 87, 194, 0.2);
+            }
+            
+            .futuristic-text {
+                text-shadow: 0 0 5px rgba(123, 87, 194, 0.3);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding-left: 0.75rem;
+                padding-right: 0.75rem;
+            }
+            
+            .text-4xl {
+                font-size: 2rem;
+            }
+            
+            .text-3xl {
+                font-size: 1.75rem;
+            }
+            
+            .text-2xl {
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* Mobile navigation improvements */
+        @media (max-width: 640px) {
+            .mobile-nav {
+                padding: 0.5rem 0;
+            }
+            
+            .mobile-nav-container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+                padding-top: 0.75rem;
+                padding-bottom: 0.75rem;
+            }
+        }
+        
+        /* Modal responsive fixes */
+        @media (max-width: 640px) {
+            .max-w-5xl.w-full.mx-4 {
+                margin-left: 0.5rem;
+                margin-right: 0.5rem;
+                max-width: calc(100vw - 1rem);
+            }
+            
+            .max-w-2xl.w-full.mx-4 {
+                margin-left: 0.5rem;
+                margin-right: 0.5rem;
+                max-width: calc(100vw - 1rem);
+            }
+            
+            .max-w-md.w-full.mx-4 {
+                margin-left: 0.5rem;
+                margin-right: 0.5rem;
+                max-width: calc(100vw - 1rem);
+            }
+        }
+        
+        /* Form responsive improvements */
+        @media (max-width: 640px) {
+            .grid.md\\:grid-cols-2 {
+                grid-template-columns: 1fr;
+            }
+            
+            .space-x-8 {
+                gap: 1rem;
+            }
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body class="bg-gray-900">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-gray-900/90 backdrop-blur shadow-lg z-50 border-b border-purple-500/30 mobile-nav">
+        <div class="container mx-auto px-6 py-4 mobile-nav-container">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold text-white futuristic-text">
+                    <i class="fas fa-rocket mr-2 text-purple-400"></i>Coworking Space
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-300 hover:text-purple-400 transition">Bosh sahifa</a>
+                    <a href="#features" class="text-gray-300 hover:text-purple-400 transition">Imkoniyatlar</a>
+                    <a href="#zones" class="text-gray-300 hover:text-purple-400 transition">Zonalar</a>
+                    <a href="#pricing" class="text-gray-300 hover:text-purple-400 transition">Tariflar</a>
+                    <a href="#contact" class="text-gray-300 hover:text-purple-400 transition">Aloqa</a>
+                </div>
+                <div class="flex space-x-3">
+                    <button onclick="showLoginModal()" id="loginBtn" class="border border-purple-500 text-purple-400 px-6 py-2 rounded-full hover:bg-purple-500 hover:text-white transition">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Kirish
+                    </button>
+                    <div id="profileSection" class="hidden flex items-center space-x-3">
+                        <button onclick="toggleNotifications()" class="relative text-gray-300 hover:text-purple-400 transition">
+                            <i class="fas fa-bell text-xl"></i>
+                            <span id="notificationBadge" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">3</span>
+                        </button>
+                        <div class="relative">
+                            <button onclick="toggleProfile()" class="flex items-center space-x-2 border border-purple-500/50 px-4 py-2 rounded-full hover:bg-purple-500/20 transition">
+                                <img id="profileImage" src="https://picsum.photos/seed/user/40/40" alt="Profile" class="w-8 h-8 rounded-full">
+                                <span id="userName" class="text-white">John Doe</span>
+                                <i class="fas fa-chevron-down text-purple-400 text-sm"></i>
+                            </button>
+                            <div id="profileDropdown" class="absolute right-0 mt-2 w-80 bg-gray-900 border border-purple-500/30 rounded-xl shadow-2xl hidden z-50">
+                                <div class="p-6 border-b border-gray-700">
+                                    <div class="flex items-center space-x-4">
+                                        <img id="profileImageLarge" src="https://picsum.photos/seed/user/60/60" alt="Profile" class="w-16 h-16 rounded-full">
+                                        <div>
+                                            <h4 id="userNameLarge" class="text-white font-semibold">John Doe</h4>
+                                            <p id="userEmail" class="text-gray-400 text-sm">john@example.com</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-4">
+                                    <a href="#" onclick="showProfileSettings()" class="flex items-center space-x-3 text-gray-300 hover:text-white p-3 rounded-lg hover:bg-gray-800 transition">
+                                        <i class="fas fa-user-cog"></i>
+                                        <span>Profil sozlamalari</span>
+                                    </a>
+                                    <a href="#" onclick="showSubscriptions()" class="flex items-center space-x-3 text-gray-300 hover:text-white p-3 rounded-lg hover:bg-gray-800 transition">
+                                        <i class="fas fa-crown"></i>
+                                        <span>Obunalar</span>
+                                    </a>
+                                    <a href="#" onclick="showBookings()" class="flex items-center space-x-3 text-gray-300 hover:text-white p-3 rounded-lg hover:bg-gray-800 transition">
+                                        <i class="fas fa-calendar-check"></i>
+                                        <span>Mening bronlarim</span>
+                                    </a>
+                                    <a href="#" onclick="showChatWithAdmin()" class="flex items-center space-x-3 text-gray-300 hover:text-white p-3 rounded-lg hover:bg-gray-800 transition">
+                                        <i class="fas fa-comments"></i>
+                                        <span>Admin bilan chat</span>
+                                        <span id="adminChatBadge" class="bg-red-500 text-white text-xs rounded-full px-2 py-1 ml-auto hidden">0</span>
+                                    </a>
+                                    <a href="#" onclick="showNotifications()" class="flex items-center space-x-3 text-gray-300 hover:text-white p-3 rounded-lg hover:bg-gray-800 transition">
+                                        <i class="fas fa-bell"></i>
+                                        <span>Bildirishnomalar</span>
+                                        <span class="bg-red-500 text-white text-xs rounded-full px-2 py-1 ml-auto">3</span>
+                                    </a>
+                                    <hr class="border-gray-700 my-2">
+                                    <a href="#" onclick="logout()" class="flex items-center space-x-3 text-red-400 hover:text-red-300 p-3 rounded-lg hover:bg-gray-800 transition">
+                                        <i class="fas fa-sign-out-alt"></i>
+                                        <span>Chiqish</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-bg tech-grid min-h-screen flex items-center pt-20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-blue-900/20 to-purple-900/20"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 text-white">
+                    <h1 class="text-5xl font-bold mb-6 futuristic-text">Ishning Kelajagi Bu Yerda</h1>
+                    <p class="text-xl mb-8 opacity-90">
+                        Ertakuning ish maydonini bugunidan boshlang. Zamonaviy texnologiya va innovatsion muhit.
+                    </p>
+                    <div class="flex space-x-4 mb-8">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-microchip text-blue-400"></i>
+                            <span class="text-sm">Aqlli texnologiya</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-wifi text-purple-400"></i>
+                            <span class="text-sm">Ultra tez internet</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-robot text-blue-400"></i>
+                            <span class="text-sm">AI bilan ishlash</span>
+                        </div>
+                    </div>
+                    <div class="flex space-x-4">
+                        <button class="bg-white text-purple-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition neon-glow">
+                            Kelajakni Boshlash
+                        </button>
+                        <button onclick="showVirtualTour()" class="glass-effect text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:bg-opacity-20 transition border border-white/30">
+                            <i class="fas fa-vr-cardboard mr-2"></i>Virtual Tur
+                        </button>
+                    </div>
+                </div>
+                <div class="md:w-1/2 mt-10 md:mt-0">
+                    <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Futuristic tech coworking space with neon lights" 
+                         class="rounded-lg shadow-2xl neon-glow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4 futuristic-text">Keyingi Avlod Ishxonasi</h2>
+                <p class="text-xl text-gray-300">Maksimal samaradorlik uchun qirqiladigan texnologiya va innovatsion dizayn</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-800/50 backdrop-blur p-8 rounded-xl border border-purple-500/30 hover:border-purple-400/50 transition neon-glow">
+                    <div class="text-blue-400 text-4xl mb-4">
+                        <i class="fas fa-vr-cardboard"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3 text-white">VR Uchrashuv Xonalari</h3>
+                    <p class="text-gray-400">Golografik displeylar va 3D hamkorlik vositalari bilan virtual reallik uchrashuv maydonlari.</p>
+                </div>
+                
+                <div class="bg-gray-800/50 backdrop-blur p-8 rounded-xl border border-purple-500/30 hover:border-purple-400/50 transition neon-glow">
+                    <div class="text-purple-400 text-4xl mb-4">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3 text-white">AI Yordamchi</h3>
+                    <p class="text-gray-400">Ovozli boshqaruv va bashoratli rejalashtirish bilan aqlli ishxonani boshqarish.</p>
+                </div>
+                
+                <div class="bg-gray-800/50 backdrop-blur p-8 rounded-xl border border-purple-500/30 hover:border-purple-400/50 transition neon-glow">
+                    <div class="text-blue-400 text-4xl mb-4">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3 text-white">Aqlli Doskalar</h3>
+                    <p class="text-gray-400">Real-time hamkorlik va AI bilan brainstorming vositalari bilan interaktiv 8K aqlli doskalar.</p>
+                </div>
+                
+                <div class="bg-gray-800/50 backdrop-blur p-8 rounded-xl border border-purple-500/30 hover:border-purple-400/50 transition neon-glow">
+                    <div class="text-purple-400 text-4xl mb-4">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3 text-white">Neon Atmosfera</h3>
+                    <p class="text-gray-400">Ko'k va binafsha ranglarda sozlanishi mumkin bo'lgan dinamik LED yoritgich tizimi.</p>
+                </div>
+                
+                <div class="bg-gray-800/50 backdrop-blur p-8 rounded-xl border border-purple-500/30 hover:border-purple-400/50 transition neon-glow">
+                    <div class="text-blue-400 text-4xl mb-4">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3 text-white">Shishali Kabinalar</h3>
+                    <p class="text-gray-400">Aqlli shisha shaffoflikni boshqarish va integratsiyalashgan texnologiya bilan ovoz izolyatsiyali kabinalar.</p>
+                </div>
+                
+                <div class="bg-gray-800/50 backdrop-blur p-8 rounded-xl border border-purple-500/30 hover:border-purple-400/50 transition neon-glow">
+                    <div class="text-purple-400 text-4xl mb-4">
+                        <i class="fas fa-couch"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3 text-white">Ijodiy Zonalar</h3>
+                    <p class="text-gray-400">Panoramik manzara bilan brainstorming maydonlarida bean baglar va modulli divanlar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coworking Zones Section -->
+    <section id="zones" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4 futuristic-text">Coworking Zonalari</h2>
+                <p class="text-xl text-gray-300">O'zingizga mos ish maydonini tanlang</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Open Workspace -->
+                <div class="bg-gray-900/50 backdrop-blur rounded-xl border border-purple-500/30 overflow-hidden hover:border-purple-400/50 transition neon-glow">
+                    <div class="relative">
+                        <img src="media/images/zones/zone-open-workspace.jpg" alt="Open Workspace" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm">
+                            Bosh
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Ochiq Ishxona</h3>
+                        <p class="text-gray-400 mb-4">Moslashuvchan o'rindiqlar bilan hamkorlik muhiti</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-purple-400 font-bold">$25/kun</div>
+                            <div class="text-gray-400 text-sm">
+                                <i class="fas fa-users mr-1"></i>15/20 o'rin
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2 mb-4">
+                            <i class="fas fa-wifi text-blue-400"></i>
+                            <i class="fas fa-coffee text-purple-400"></i>
+                            <i class="fas fa-plug text-green-400"></i>
+                            <i class="fas fa-desktop text-yellow-400"></i>
+                        </div>
+                        <button onclick="bookZone('Ochiq Ishxona', 25)" class="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white py-2 rounded-lg hover:from-purple-700 hover:to-blue-700 transition">
+                            Bron Qilish
+                        </button>
+                    </div>
+                </div>
+
+                <!-- VR Meeting Room -->
+                <div class="bg-gray-900/50 backdrop-blur rounded-xl border border-purple-500/30 overflow-hidden hover:border-purple-400/50 transition neon-glow">
+                    <div class="relative">
+                        <img src="media/images/zones/zone-vr-meeting.jpg" alt="VR Meeting Room" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 right-4 bg-yellow-500 text-white px-3 py-1 rounded-full text-sm">
+                            Cheklangan
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">VR Uchrashuv Xonasi</h3>
+                        <p class="text-gray-400 mb-4">Golografik displeylar bilan virtual reallik uchrashuv maydoni</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-purple-400 font-bold">$75/soat</div>
+                            <div class="text-gray-400 text-sm">
+                                <i class="fas fa-users mr-1"></i>2/10 o'rin
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2 mb-4">
+                            <i class="fas fa-vr-cardboard text-blue-400"></i>
+                            <i class="fas fa-desktop text-purple-400"></i>
+                            <i class="fas fa-microphone text-green-400"></i>
+                            <i class="fas fa-video text-red-400"></i>
+                        </div>
+                        <button onclick="bookZone('VR Uchrashuv Xonasi', 75)" class="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white py-2 rounded-lg hover:from-purple-700 hover:to-blue-700 transition">
+                            Bron Qilish
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Private Office -->
+                <div class="bg-gray-900/50 backdrop-blur rounded-xl border border-purple-500/30 overflow-hidden hover:border-purple-400/50 transition neon-glow">
+                    <div class="relative">
+                        <img src="media/images/zones/zone-private-office.jpg" alt="Private Office" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm">
+                            Bosh
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Shaxsiy Ofis</h3>
+                        <p class="text-gray-400 mb-4">Aqlli shisha va premium imkoniyatlar bilan ovoz izolyatsiyali shaxsiy maydon</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-purple-400 font-bold">$150/kun</div>
+                            <div class="text-gray-400 text-sm">
+                                <i class="fas fa-users mr-1"></i>1/4 o'rin
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2 mb-4">
+                            <i class="fas fa-lock text-blue-400"></i>
+                            <i class="fas fa-shield-alt text-purple-400"></i>
+                            <i class="fas fa-phone text-green-400"></i>
+                            <i class="fas fa-tv text-yellow-400"></i>
+                        </div>
+                        <button onclick="bookZone('Shaxsiy Ofis', 150)" class="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white py-2 rounded-lg hover:from-purple-700 hover:to-blue-700 transition">
+                            Bron Qilish
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Creative Zone -->
+                <div class="bg-gray-900/50 backdrop-blur rounded-xl border border-purple-500/30 overflow-hidden hover:border-purple-400/50 transition neon-glow">
+                    <div class="relative">
+                        <img src="media/images/zones/zone-creative-studio.jpg" alt="Creative Zone" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm">
+                            Bosh
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Ijodiy Zona</h3>
+                        <p class="text-gray-400 mb-4">Panoramik manzara bilan brainstorming maydonlarida bean baglar va modulli divanlar</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-purple-400 font-bold">$35/kun</div>
+                            <div class="text-gray-400 text-sm">
+                                <i class="fas fa-users mr-1"></i>8/12 o'rin
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2 mb-4">
+                            <i class="fas fa-palette text-blue-400"></i>
+                            <i class="fas fa-couch text-purple-400"></i>
+                            <i class="fas fa-lightbulb text-yellow-400"></i>
+                            <i class="fas fa-music text-green-400"></i>
+                        </div>
+                        <button onclick="bookZone('Ijodiy Zona', 35)" class="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white py-2 rounded-lg hover:from-purple-700 hover:to-blue-700 transition">
+                            Bron Qilish
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tech Lab -->
+                <div class="bg-gray-900/50 backdrop-blur rounded-xl border border-purple-500/30 overflow-hidden hover:border-purple-400/50 transition neon-glow">
+                    <div class="relative">
+                        <img src="media/images/zones/zone-tech-lab.jpg" alt="Tech Lab" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm">
+                            To'la
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Texnika Lab</h3>
+                        <p class="text-gray-400 mb-4">Rivojlanish vositalari va test muhitlari bilan yuqori samaradorlik ish stantsiyalari</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-purple-400 font-bold">$50/kun</div>
+                            <div class="text-gray-400 text-sm">
+                                <i class="fas fa-users mr-1"></i>10/10 o'rin
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2 mb-4">
+                            <i class="fas fa-code text-blue-400"></i>
+                            <i class="fas fa-server text-purple-400"></i>
+                            <i class="fas fa-microchip text-green-400"></i>
+                            <i class="fas fa-terminal text-yellow-400"></i>
+                        </div>
+                        <button disabled class="w-full bg-gray-600 text-gray-400 py-2 rounded-lg cursor-not-allowed">
+                            To'liq Bron Qilingan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Focus Pods -->
+                <div class="bg-gray-900/50 backdrop-blur rounded-xl border border-purple-500/30 overflow-hidden hover:border-purple-400/50 transition neon-glow">
+                    <div class="relative">
+                        <img src="media/images/zones/zone-focus-pods.jpg" alt="Focus Pods" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 right-4 bg-yellow-500 text-white px-3 py-1 rounded-full text-sm">
+                            Cheklangan
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Fokus Kabinalari</h3>
+                        <p class="text-gray-400 mb-4">Chuqur ish va konsentratsiya uchun individual ovoz izolyatsiyali kabinalar</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-purple-400 font-bold">$40/kun</div>
+                            <div class="text-gray-400 text-sm">
+                                <i class="fas fa-users mr-1"></i>3/6 kabin
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2 mb-4">
+                            <i class="fas fa-volume-mute text-blue-400"></i>
+                            <i class="fas fa-headphones text-purple-400"></i>
+                            <i class="fas fa-lamp text-yellow-400"></i>
+                            <i class="fas fa-wind text-green-400"></i>
+                        </div>
+                        <button onclick="bookZone('Fokus Kabinalari', 40)" class="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white py-2 rounded-lg hover:from-purple-700 hover:to-blue-700 transition">
+                            Bron Qilish
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4 futuristic-text">Future-Ready Plans</h2>
+                <p class="text-xl text-gray-300">Choose your cutting-edge workspace experience</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <div class="bg-gray-800/50 backdrop-blur rounded-xl border border-purple-500/30 p-8 hover:border-purple-400/50 transition neon-glow">
+                    <h3 class="text-2xl font-bold mb-4 text-white">Tech Starter</h3>
+                    <div class="text-4xl font-bold text-blue-400 mb-6">
+                        $299<span class="text-lg text-gray-400">/month</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center text-gray-300">
+                            <i class="fas fa-check text-blue-400 mr-3"></i>
+                            <span>Open workspace access</span>
+                        </li>
+                        <li class="flex items-center text-gray-300">
+                            <i class="fas fa-check text-blue-400 mr-3"></i>
+                            <span>10Gbps fiber internet</span>
+                        </li>
+                        <li class="flex items-center text-gray-300">
+                            <i class="fas fa-check text-blue-400 mr-3"></i>
+                            <span>Smart coffee system</span>
+                        </li>
+                        <li class="flex items-center text-gray-300">
+                            <i class="fas fa-check text-blue-400 mr-3"></i>
+                            <span>VR lounge access</span>
+                        </li>
+                        <li class="flex items-center text-gray-500">
+                            <i class="fas fa-times mr-3"></i>
+                            <span>Dedicated tech station</span>
+                        </li>
+                    </ul>
+                    <button onclick="selectPlan('Tech Starter', 299)" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition">
+                        Start Future
+                    </button>
+                </div>
+                
+                <div class="bg-gradient-to-br from-purple-600 to-blue-600 text-white rounded-xl shadow-xl p-8 transform scale-105 border border-purple-400">
+                    <div class="bg-yellow-400 text-purple-900 text-sm font-bold px-3 py-1 rounded-full inline-block mb-4">
+                        MOST POPULAR
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Innovator Pro</h3>
+                    <div class="text-4xl font-bold mb-6">
+                        $599<span class="text-lg opacity-80">/month</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check mr-3"></i>
+                            <span>Dedicated smart desk</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check mr-3"></i>
+                            <span>AI assistant integration</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check mr-3"></i>
+                            <span>All Tech Starter benefits</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check mr-3"></i>
+                            <span>24/7 biometric access</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check mr-3"></i>
+                            <span>Monthly VR credits</span>
+                        </li>
+                    </ul>
+                    <button onclick="selectPlan('Innovator Pro', 599)" class="w-full bg-white text-purple-600 py-3 rounded-lg hover:bg-gray-100 transition font-semibold">
+                        Upgrade Now
+                    </button>
+                </div>
+                
+                <div class="bg-gray-800/50 backdrop-blur rounded-xl border border-purple-500/30 p-8 hover:border-purple-400/50 transition neon-glow">
+                    <h3 class="text-2xl font-bold mb-4 text-white">Enterprise Lab</h3>
+                    <div class="text-4xl font-bold text-purple-400 mb-6">
+                        $1299<span class="text-lg text-gray-400">/month</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center text-gray-300">
+                            <i class="fas fa-check text-purple-400 mr-3"></i>
+                            <span>Private tech suite</span>
+                        </li>
+                        <li class="flex items-center text-gray-300">
+                            <i class="fas fa-check text-purple-400 mr-3"></i>
+                            <span>Holographic display</span>
+                        </li>
+                        <li class="flex items-center text-gray-300">
+                            <i class="fas fa-check text-purple-400 mr-3"></i>
+                            <span>All Innovator benefits</span>
+                        </li>
+                        <li class="flex items-center text-gray-300">
+                            <i class="fas fa-check text-purple-400 mr-3"></i>
+                            <span>Unlimited VR rooms</span>
+                        </li>
+                        <li class="flex items-center text-gray-300">
+                            <i class="fas fa-check text-purple-400 mr-3"></i>
+                            <span>Dedicated tech support</span>
+                        </li>
+                    </ul>
+                    <button onclick="selectPlan('Enterprise Lab', 1299)" class="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition">
+                        Contact Sales
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4 futuristic-text">Join the Future</h2>
+                <p class="text-xl text-gray-300">Schedule your immersive workspace experience</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-gray-900/50 backdrop-blur rounded-xl border border-purple-500/30 p-8 neon-glow">
+                    <form class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-white font-semibold mb-2">First Name</label>
+                                <input type="text" class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white placeholder-gray-500" placeholder="John">
+                            </div>
+                            <div>
+                                <label class="block text-white font-semibold mb-2">Last Name</label>
+                                <input type="text" class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white placeholder-gray-500" placeholder="Doe">
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-white font-semibold mb-2">Email</label>
+                                <input type="email" class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white placeholder-gray-500" placeholder="john@example.com">
+                            </div>
+                            <div>
+                                <label class="block text-white font-semibold mb-2">Phone</label>
+                                <input type="tel" class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white placeholder-gray-500" placeholder="+1 (555) 123-4567">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-white font-semibold mb-2">Interest</label>
+                            <select class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white">
+                                <option>Select your future workspace</option>
+                                <option>Tech Starter Plan</option>
+                                <option>Innovator Pro Plan</option>
+                                <option>Enterprise Lab</option>
+                                <option>VR Experience Tour</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-white font-semibold mb-2">Message</label>
+                            <textarea class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white placeholder-gray-500" rows="4" placeholder="Tell us about your vision..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white py-3 rounded-lg hover:from-purple-700 hover:to-blue-700 transition font-semibold neon-glow">
+                            <i class="fas fa-rocket mr-2"></i>Launch Your Future
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-bold mb-4 futuristic-text">
+                        <i class="fas fa-rocket mr-2 text-purple-400"></i>Coworking Space
+                    </div>
+                    <p class="text-gray-400">Premium futuristic workspace for modern professionals.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#home" class="hover:text-white transition">Home</a></li>
+                        <li><a href="#features" class="hover:text-white transition">Features</a></li>
+                        <li><a href="#pricing" class="hover:text-white transition">Pricing</a></li>
+                        <li><a href="#contact" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-map-marker-alt mr-2"></i>123 Business Ave, Suite 100</li>
+                        <li><i class="fas fa-phone mr-2"></i>(555) 123-4567</li>
+                        <li><i class="fas fa-envelope mr-2"></i>hello@hubspace.com</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-facebook text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-twitter text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-instagram text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-linkedin text-2xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Coworking Space. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Virtual Tour Modal -->
+    <div id="virtualTourModal" class="fixed inset-0 bg-black bg-opacity-90 z-50 hidden flex items-center justify-center">
+        <div class="bg-gray-900 rounded-xl border border-purple-500/30 p-6 max-w-5xl w-full mx-4 neon-glow max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-white futuristic-text">
+                    <i class="fas fa-vr-cardboard mr-2 text-purple-400"></i>Virtual Tur
+                </h3>
+                <button onclick="hideVirtualTour()" class="text-gray-400 hover:text-white transition">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Video Container -->
+            <div class="relative w-full" style="padding-bottom: 56.25%;">
+                <iframe 
+                    id="virtualTourVideo"
+                    class="absolute top-0 left-0 w-full h-full rounded-lg"
+                    src="" 
+                    title="Coworking Space Virtual Tour"
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+            
+            <!-- Tour Information -->
+            <div class="mt-6 grid md:grid-cols-2 gap-6">
+                <div class="space-y-4">
+                    <h4 class="text-lg font-semibold text-white">Tur Haqida</h4>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-clock text-purple-400"></i>
+                            <span class="text-gray-300">Davomiyligi: 3 daqiqa</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-video text-purple-400"></i>
+                            <span class="text-gray-300">4K Ultra HD sifat</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-headphones text-purple-400"></i>
+                            <span class="text-gray-300">Ovozli yo'riqnoma</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-language text-purple-400"></i>
+                            <span class="text-gray-300">O'zbekcha va Ruscha</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-4">
+                    <h4 class="text-lg font-semibold text-white">Nimalarni Ko'rasiz</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-start space-x-2">
+                            <i class="fas fa-check text-green-400 mt-1"></i>
+                            <span>Zamonaviy ishxonalari</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <i class="fas fa-check text-green-400 mt-1"></i>
+                            <span>VR uchrashuv xonalari</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <i class="fas fa-check text-green-400 mt-1"></i>
+                            <span>Ijodiy zonalar</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <i class="fas fa-check text-green-400 mt-1"></i>
+                            <span>Texnika laboratoriyalari</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <i class="fas fa-check text-green-400 mt-1"></i>
+                            <span>Chill out va dam olish zonlari</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="mt-6 flex flex-col sm:flex-row gap-4">
+                <button onclick="bookTour()" class="flex-1 bg-gradient-to-r from-purple-600 to-blue-600 text-white py-3 rounded-lg hover:from-purple-700 hover:to-blue-700 transition font-semibold neon-glow">
+                    <i class="fas fa-calendar-check mr-2"></i>Tur uchun Bron Qilish
+                </button>
+                <button onclick="hideVirtualTour()" class="flex-1 bg-gray-700 text-white py-3 rounded-lg hover:bg-gray-600 transition">
+                    <i class="fas fa-times mr-2"></i>Yopish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+        <div class="auth-modal rounded-2xl p-0 max-w-5xl w-full mx-4 neon-glow overflow-hidden">
+            <div class="grid md:grid-cols-2 min-h-[600px]">
+                <!-- Left Side - Video Background -->
+                <div class="relative hidden md:block">
+                    <video autoplay muted loop class="w-full h-full object-cover">
+                        <source src="media/videos/background/tech-background-loop.mp4" type="video/mp4">
+                    </video>
+                    <div class="absolute inset-0 bg-gradient-to-r from-purple-900/80 to-blue-900/80"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="text-center text-white p-8">
+                            <div class="floating-animation mb-6">
+                                <i class="fas fa-rocket text-6xl text-purple-400"></i>
+                            </div>
+                            <h2 class="text-3xl font-bold mb-4 futuristic-text">Xush Kelibsiz</h2>
+                            <p class="text-lg opacity-90">Kelajak ishxonasida boshlanadi</p>
+                            <div class="mt-8 space-y-2 text-sm">
+                                <div class="flex items-center justify-center space-x-2">
+                                    <i class="fas fa-check-circle text-green-400"></i>
+                                    <span>Tezkirish</span>
+                                </div>
+                                <div class="flex items-center justify-center space-x-2">
+                                    <i class="fas fa-shield-alt text-blue-400"></i>
+                                    <span>Xavfsiz</span>
+                                </div>
+                                <div class="flex items-center justify-center space-x-2">
+                                    <i class="fas fa-users text-purple-400"></i>
+                                    <span>Jamoa</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Side - Login Form -->
+                <div class="bg-gray-900/95 p-8 md:p-12">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold text-white futuristic-text mb-2">Tizimga Kirish</h3>
+                        <p class="text-gray-400">Hisobingizga kiring</p>
+                    </div>
+                    
+                    <form onsubmit="handleLogin(event)" class="space-y-6">
+                        <div>
+                            <label class="block text-white font-semibold mb-3">Email</label>
+                            <div class="relative">
+                                <input type="email" id="loginEmail" required 
+                                       class="w-full px-4 py-4 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white placeholder-gray-500 transition-all"
+                                       placeholder="email@example.com">
+                                <i class="fas fa-envelope absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-white font-semibold mb-3">Parol</label>
+                            <div class="relative">
+                                <input type="password" id="loginPassword" required 
+                                       class="w-full px-4 py-4 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white placeholder-gray-500 transition-all"
+                                       placeholder="•••••••••">
+                                <i class="fas fa-lock absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <label class="flex items-center text-gray-300">
+                                <input type="checkbox" class="mr-3 border-purple-500/30 bg-gray-800/50 rounded">
+                                <span class="text-sm">Eslab qolish</span>
+                            </label>
+                            <a href="#" class="text-purple-400 hover:text-purple-300 text-sm">Parolni unutdingizmi?</a>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white py-4 rounded-lg hover:from-purple-700 hover:to-blue-700 transition font-semibold neon-glow text-lg">
+                            <i class="fas fa-sign-in-alt mr-3"></i>Kirish
+                        </button>
+                        
+                        <div class="text-center text-gray-400">
+                            <p class="text-sm mb-2">Hisobingiz yo'qmi? <a href="#" onclick="switchToRegister()" class="text-purple-400 hover:text-purple-300 font-semibold">Ro'yxatdan o'tish</a></p>
+                            <p class="text-sm">
+                                <a href="admin.html" class="text-blue-400 hover:text-blue-300 font-semibold">
+                                    <i class="fas fa-shield-alt mr-2"></i>Admin Panel
+                                </a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div id="registerModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+        <div class="auth-modal rounded-2xl p-0 max-w-5xl w-full mx-4 neon-glow overflow-hidden">
+            <div class="grid md:grid-cols-2 min-h-[600px]">
+                <!-- Left Side - Video Background -->
+                <div class="relative hidden md:block">
+                    <video autoplay muted loop class="w-full h-full object-cover">
+                        <source src="media/videos/background/workspace-ambient.mp4" type="video/mp4">
+                    </video>
+                    <div class="absolute inset-0 bg-gradient-to-r from-blue-900/80 to-purple-900/80"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="text-center text-white p-8">
+                            <div class="floating-animation mb-6">
+                                <i class="fas fa-user-plus text-6xl text-blue-400"></i>
+                            </div>
+                            <h2 class="text-3xl font-bold mb-4 futuristic-text">Yangi Hisob</h2>
+                            <p class="text-lg opacity-90">Kelajak jamoasiga qo'shiling</p>
+                            <div class="mt-8 space-y-2 text-sm">
+                                <div class="flex items-center justify-center space-x-2">
+                                    <i class="fas fa-rocket text-purple-400"></i>
+                                    <span>Innovatsiya</span>
+                                </div>
+                                <div class="flex items-center justify-center space-x-2">
+                                    <i class="fas fa-lightbulb text-yellow-400"></i>
+                                    <span>Ijodiylik</span>
+                                </div>
+                                <div class="flex items-center justify-center space-x-2">
+                                    <i class="fas fa-globe text-green-400"></i>
+                                    <span>Jahon miqyosi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Side - Registration Form -->
+                <div class="bg-gray-900/95 p-8 md:p-12">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold text-white futuristic-text mb-2">Ro'yxatdan O'tish</h3>
+                        <p class="text-gray-400">Yangi hisob yarating</p>
+                    </div>
+                    
+                    <form onsubmit="handleRegister(event)" class="space-y-5">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-white font-semibold mb-3">Ism</label>
+                                <div class="relative">
+                                    <input type="text" id="firstName" required 
+                                           class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white placeholder-gray-500 transition-all"
+                                           placeholder="John">
+                                    <i class="fas fa-user absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-white font-semibold mb-3">Familiya</label>
+                                <div class="relative">
+                                    <input type="text" id="lastName" required 
+                                           class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white placeholder-gray-500 transition-all"
+                                           placeholder="Doe">
+                                    <i class="fas fa-user-tag absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-white font-semibold mb-3">Email</label>
+                            <div class="relative">
+                                <input type="email" id="registerEmail" required 
+                                       class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white placeholder-gray-500 transition-all"
+                                       placeholder="email@example.com">
+                                <i class="fas fa-envelope absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-white font-semibold mb-3">Parol</label>
+                            <div class="relative">
+                                <input type="password" id="registerPassword" required minlength="8" 
+                                       class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white placeholder-gray-500 transition-all"
+                                       placeholder="•••••••••">
+                                <i class="fas fa-lock absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-white font-semibold mb-3">Parolni Tasdiqlash</label>
+                            <div class="relative">
+                                <input type="password" id="confirmPassword" required minlength="8" 
+                                       class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white placeholder-gray-500 transition-all"
+                                       placeholder="•••••••••">
+                                <i class="fas fa-check-circle absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <input type="checkbox" id="terms" required class="mr-3 border-purple-500/30 bg-gray-800/50 rounded">
+                            <label for="terms" class="text-gray-300 text-sm">
+                                <a href="#" class="text-purple-400 hover:text-purple-300">Shartlar va Maxfiylik siyosati</a> ga roziman
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white py-4 rounded-lg hover:from-purple-700 hover:to-blue-700 transition font-semibold neon-glow text-lg">
+                            <i class="fas fa-user-plus mr-3"></i>Hisob Yaratish
+                        </button>
+                        
+                        <div class="text-center text-gray-400">
+                            <p class="text-sm">Allaqachon hisobingiz bormi? <a href="#" onclick="switchToLogin()" class="text-purple-400 hover:text-purple-300 font-semibold">Kirish</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="auth-modal rounded-2xl p-0 max-w-6xl w-full mx-auto neon-glow overflow-hidden max-h-[90vh] overflow-y-auto">
+            <!-- Modal Header with Close Button -->
+            <div class="bg-gray-900/95 p-4 border-b border-purple-500/30 flex justify-between items-center">
+                <h3 class="text-xl font-bold text-white futuristic-text">Zona Bron Qilish</h3>
+                <button onclick="hideBookingModal()" class="text-gray-400 hover:text-white transition p-2 rounded-lg hover:bg-gray-800">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 grid-cols-1 min-h-[600px]">
+                <!-- Left Side - Zone Preview -->
+                <div class="relative lg:block lg:col-span-1 h-64 lg:h-auto">
+                    <img id="zonePreviewImage" src="media/images/zones/zone-open-workspace.jpg" 
+                         alt="Zone Preview" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                        <h4 id="zonePreviewName" class="text-2xl font-bold mb-2 futuristic-text">Ochiq Ishxona</h4>
+                        <p id="zonePreviewDesc" class="text-sm opacity-90">Moslashuvchan o'rindiqlar bilan hamkorlik muhiti</p>
+                        <div class="mt-4 flex items-center space-x-4">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-wifi text-blue-400"></i>
+                                <span class="text-xs">WiFi</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-coffee text-purple-400"></i>
+                                <span class="text-xs">Coffee</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-plug text-green-400"></i>
+                                <span class="text-xs">Power</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Middle - Interactive Seat Map -->
+                <div class="bg-gray-900/95 p-6 lg:col-span-1">
+                    <h4 class="text-white font-semibold mb-4 text-center">O'rindiq Xaritasi</h4>
+                    <div id="seatMap" class="grid grid-cols-4 gap-3 mb-4">
+                        <!-- Seats will be generated dynamically -->
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-center space-x-6 text-sm">
+                            <div class="flex items-center">
+                                <div class="w-4 h-4 bg-green-500 rounded-full mr-2 pulse-animation"></div>
+                                <span class="text-gray-300">Bosh</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-4 h-4 bg-yellow-500 rounded-full mr-2"></div>
+                                <span class="text-gray-300">Tanlangan</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-4 h-4 bg-red-500 rounded-full mr-2"></div>
+                                <span class="text-gray-300">Band</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Zone Stats -->
+                    <div class="bg-gray-800/50 p-4 rounded-lg border border-purple-500/30">
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div class="text-gray-400">
+                                <span class="block mb-1">Jami o'rindiqlar:</span>
+                                <span id="totalSeats" class="text-white font-semibold">20</span>
+                            </div>
+                            <div class="text-gray-400">
+                                <span class="block mb-1">Bosh o'rindiqlar:</span>
+                                <span id="availableSeats" class="text-green-400 font-semibold">15</span>
+                            </div>
+                            <div class="text-gray-400">
+                                <span class="block mb-1">Tanlangan o'rindiq:</span>
+                                <span id="selectedSeatDisplay" class="text-yellow-400 font-semibold">-</span>
+                            </div>
+                            <div class="text-gray-400">
+                                <span class="block mb-1">Narx:</span>
+                                <span id="zonePriceDisplay" class="text-purple-400 font-semibold">$25/soat</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Side - Booking Form -->
+                <div class="bg-gray-900/95 p-6 lg:p-8 lg:col-span-1">
+                    <h3 class="text-xl font-bold text-white futuristic-text mb-6">Bron Qilish</h3>
+                    
+                    <form onsubmit="confirmBooking(event)" class="space-y-5">
+                        <div>
+                            <label class="block text-white font-semibold mb-2">Zona</label>
+                            <input type="text" id="bookingZone" readonly class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg text-white">
+                        </div>
+                        
+                        <input type="hidden" id="selectedSeat" value="">
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-white font-semibold mb-2">Sana</label>
+                                <input type="date" id="bookingDate" required class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-white font-semibold mb-2">Vaqt</label>
+                                <input type="time" id="bookingTime" required class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-white font-semibold mb-2">Davomiyligi</label>
+                            <select id="bookingDuration" required class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white">
+                                <option value="1">1 soat</option>
+                                <option value="2">2 soat</option>
+                                <option value="4">4 soat</option>
+                                <option value="8">Butun kun</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-white font-semibold mb-2">Odamlar soni</label>
+                            <input type="number" id="bookingPeople" min="1" max="10" required class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white" placeholder="1">
+                        </div>
+                        
+                        <div class="bg-gray-800/50 p-4 rounded-lg border border-purple-500/30">
+                            <div class="space-y-3">
+                                <div class="flex justify-between text-white">
+                                    <span>Soat narxi:</span>
+                                    <span id="pricePerHour" class="text-purple-400 font-bold">$0</span>
+                                </div>
+                                <div class="flex justify-between text-white">
+                                    <span>Davomiyligi:</span>
+                                    <span id="durationHours" class="text-purple-400 font-bold">0 soat</span>
+                                </div>
+                                <div class="flex justify-between text-white">
+                                    <span>O'rindiq:</span>
+                                    <span id="seatNumber" class="text-yellow-400 font-bold">Tanlanmagan</span>
+                                </div>
+                                <div class="flex justify-between text-purple-400 font-bold text-lg border-t border-gray-700 pt-3">
+                                    <span>Jami:</span>
+                                    <span id="totalPrice" class="text-2xl">$0</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white py-4 rounded-lg hover:from-purple-700 hover:to-blue-700 transition font-semibold neon-glow text-lg">
+                            <i class="fas fa-check mr-3"></i>Bronni Tasdiqlash
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subscribe Modal -->
+    <div id="subscribeModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+        <div class="bg-gray-900 rounded-xl border border-purple-500/30 p-8 max-w-md w-full mx-4 neon-glow">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-white futuristic-text">Obuna Bo'lish</h3>
+                <button onclick="hideSubscribeModal()" class="text-gray-400 hover:text-white transition">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form onsubmit="handleSubscribe(event)" class="space-y-4">
+                <div>
+                    <label class="block text-white font-semibold mb-2">To'liq ism</label>
+                    <input type="text" id="subscribeName" required class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white placeholder-gray-500" placeholder="Ism Familiya">
+                </div>
+                
+                <div>
+                    <label class="block text-white font-semibold mb-2">Email</label>
+                    <input type="email" id="subscribeEmail" required class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white placeholder-gray-500" placeholder="email@example.com">
+                </div>
+                
+                <div>
+                    <label class="block text-white font-semibold mb-2">Telefon</label>
+                    <input type="tel" id="subscribePhone" class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white placeholder-gray-500" placeholder="+998 XX XXX-XX-XX">
+                </div>
+                
+                <div>
+                    <label class="block text-white font-semibold mb-2">Obuna turi</label>
+                    <select id="subscribePlan" required class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white">
+                        <option value="">Tanlang</option>
+                        <option value="tech-starter">Tech Starter - $299/oy</option>
+                        <option value="innovator-pro">Innovator Pro - $599/oy</option>
+                        <option value="enterprise-lab">Enterprise Lab - $1299/oy</option>
+                    </select>
+                </div>
+                
+                <div class="flex items-center">
+                    <input type="checkbox" id="subscribeTerms" required class="mr-2 border-purple-500/30 bg-gray-800/50">
+                    <label for="subscribeTerms" class="text-gray-300 text-sm">Shartlarga roziman</label>
+                </div>
+                
+                <button type="submit" class="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white py-3 rounded-lg hover:from-purple-700 hover:to-blue-700 transition font-semibold neon-glow">
+                    <i class="fas fa-crown mr-2"></i>Obuna Bo'lish
+                </button>
+                
+                <div class="text-center text-gray-400">
+                    <p class="text-sm">Obuna bo'lish bilan eng yaxshi imkoniyatlarga ega bo'lasiz!</p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Chat with Admin Modal -->
+    <div id="chatWithAdminModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+        <div class="bg-gray-900 rounded-xl border border-purple-500/30 p-6 max-w-2xl w-full mx-4 neon-glow max-h-[80vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-white futuristic-text">Admin bilan Chat</h3>
+                <button onclick="hideChatWithAdmin()" class="text-gray-400 hover:text-white transition">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Chat Messages -->
+            <div id="adminChatMessages" class="h-96 overflow-y-auto mb-4 space-y-3 bg-gray-800/50 p-4 rounded-lg">
+                <!-- Chat messages will appear here -->
+            </div>
+            
+            <!-- Message Input -->
+            <div class="space-y-3">
+                <div class="flex space-x-2">
+                    <input type="text" id="adminChatInput" class="flex-1 px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white placeholder-gray-500" placeholder="Xabar yozing..." onkeypress="handleAdminChatKeyPress(event)">
+                    <button onclick="sendAdminMessage()" class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Settings Modal -->
+    <div id="profileSettingsModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+        <div class="bg-gray-900 rounded-xl border border-purple-500/30 p-8 max-w-md w-full mx-4 neon-glow max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-white futuristic-text">Profile Settings</h3>
+                <button onclick="hideProfileSettings()" class="text-gray-400 hover:text-white transition">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form onsubmit="updateProfile(event)" class="space-y-4">
+                <div class="text-center mb-6">
+                    <div class="relative inline-block">
+                        <img id="profileSettingsImage" src="https://picsum.photos/seed/user/100/100" alt="Profile" class="w-24 h-24 rounded-full mx-auto mb-4">
+                        <button type="button" onclick="document.getElementById('profileImageUpload').click()" class="absolute bottom-4 right-0 bg-purple-600 text-white p-2 rounded-full hover:bg-purple-700 transition">
+                            <i class="fas fa-camera text-sm"></i>
+                        </button>
+                        <input type="file" id="profileImageUpload" accept="image/*" onchange="previewProfileImage(event)" class="hidden">
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-white font-semibold mb-2">First Name</label>
+                        <input type="text" id="profileFirstName" class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-white font-semibold mb-2">Last Name</label>
+                        <input type="text" id="profileLastName" class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white">
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-white font-semibold mb-2">Email</label>
+                    <input type="email" id="profileEmail" class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white">
+                </div>
+                
+                <div>
+                    <label class="block text-white font-semibold mb-2">Phone</label>
+                    <input type="tel" id="profilePhone" class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white">
+                </div>
+                
+                <div>
+                    <label class="block text-white font-semibold mb-2">Bio</label>
+                    <textarea id="profileBio" rows="3" class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white placeholder-gray-500" placeholder="Tell us about yourself..."></textarea>
+                </div>
+                
+                <button type="submit" class="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white py-3 rounded-lg hover:from-purple-700 hover:to-blue-700 transition font-semibold neon-glow">
+                    <i class="fas fa-save mr-2"></i>Save Changes
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // User data storage
+        let currentUser = null;
+        let userBookings = [];
+        let notifications = [
+            { id: 1, text: "Coworking Space'ga xush kelibsiz!", type: "info", read: false },
+            { id: 2, text: "Sizning bron tasdiqlangiz bu yerda ko'rinadi", type: "success", read: false },
+            { id: 3, text: "Yangi zonalar bron qilish uchun mavjud", type: "info", read: false }
+        ];
+
+        // Plan selection function
+        function selectPlan(planName, price) {
+            if (!currentUser) {
+                showLoginModal();
+                showNotification("Iltimos, obuna bo'lish uchun tizimga kiring", "info");
+                return;
+            }
+            
+            // Store original overflow
+            const originalOverflow = document.body.style.overflow;
+            document.body.style.overflow = 'hidden';
+            
+            // Show confirmation modal
+            const modal = `
+                <div class="fixed inset-0 bg-black bg-opacity-50 z-[60] flex items-center justify-center" data-overflow="${originalOverflow}">
+                    <div class="bg-gray-900 rounded-xl border border-purple-500/30 p-8 max-w-md w-full mx-4 neon-glow">
+                        <div class="text-center mb-6">
+                            <i class="fas fa-crown text-4xl text-purple-400 mb-4"></i>
+                            <h3 class="text-2xl font-bold text-white futuristic-text mb-2">Obuna Tasdiqlash</h3>
+                            <p class="text-gray-300">Siz <span class="text-purple-400 font-bold">${planName}</span> rejasini tanladingiz</p>
+                            <p class="text-2xl text-purple-400 font-bold mt-2">$${price}/oy</p>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <button onclick="confirmPlanSelection('${planName}', ${price})" class="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white py-3 rounded-lg hover:from-purple-700 hover:to-blue-700 transition font-semibold neon-glow">
+                                <i class="fas fa-check mr-2"></i>Obunani Tasdiqlash
+                            </button>
+                            <button onclick="closePlanModal()" class="w-full bg-gray-700 text-white py-3 rounded-lg hover:bg-gray-600 transition">
+                                Bekor qilish
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modal);
+        }
+
+        function closePlanModal() {
+            const modal = document.querySelector('[data-overflow]');
+            if (modal) {
+                const originalOverflow = modal.getAttribute('data-overflow');
+                document.body.style.overflow = originalOverflow;
+                modal.remove();
+            }
+        }
+
+        function confirmPlanSelection(planName, price) {
+            // Remove modal and restore overflow
+            closePlanModal();
+            
+            // Add notification
+            notifications.unshift({
+                id: Date.now(),
+                text: `Yangi obuna: ${currentUser.name} - ${planName} rejasini tanladi`,
+                type: "success",
+                read: false
+            });
+            updateNotificationBadge();
+            
+            showNotification(`Tabriklaymiz! ${planName} rejasiga muvaffaqiyatli obuna bo'ldingiz!`, "success");
+        }
+
+        // Subscribe modal functions
+        function showSubscribeModal() {
+            document.getElementById('subscribeModal').classList.remove('hidden');
+            document.getElementById('subscribeModal').classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideSubscribeModal() {
+            document.getElementById('subscribeModal').classList.add('hidden');
+            document.getElementById('subscribeModal').classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        function handleSubscribe(event) {
+            event.preventDefault();
+            const name = document.getElementById('subscribeName').value;
+            const email = document.getElementById('subscribeEmail').value;
+            const phone = document.getElementById('subscribePhone').value;
+            const plan = document.getElementById('subscribePlan').value;
+            
+            // Simulate subscription (in real app, this would be an API call)
+            hideSubscribeModal();
+            showNotification(`Tabriklaymiz! ${name} siz muvaffaqiyatli obuna bo'ldingiz. Tez orada aloqaga chiqamiz.`, "success");
+            
+            // Add notification
+            notifications.unshift({
+                id: Date.now(),
+                text: `Yangi obuna: ${name} - ${plan} rejasini tanladi`,
+                type: "success",
+                read: false
+            });
+            updateNotificationBadge();
+            
+            // Reset form
+            event.target.reset();
+        }
+
+        // Login modal functions
+        function showLoginModal() {
+            document.getElementById('loginModal').classList.remove('hidden');
+            document.getElementById('loginModal').classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+            document.getElementById('loginModal').classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Registration modal functions
+        function showRegisterModal() {
+            document.getElementById('registerModal').classList.remove('hidden');
+            document.getElementById('registerModal').classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideRegisterModal() {
+            document.getElementById('registerModal').classList.add('hidden');
+            document.getElementById('registerModal').classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        function switchToRegister() {
+            hideLoginModal();
+            showRegisterModal();
+        }
+
+        function switchToLogin() {
+            hideRegisterModal();
+            showLoginModal();
+        }
+
+        // Handle login
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Simulate login (in real app, this would be an API call)
+            currentUser = {
+                name: "John Doe",
+                email: email,
+                firstName: "John",
+                lastName: "Doe",
+                phone: "+1234567890",
+                bio: "Passionate about technology and innovation",
+                profileImage: `https://picsum.photos/seed/${email}/100/100`
+            };
+            
+            updateUIForLoggedInUser();
+            hideLoginModal();
+            showNotification("Muvaffaqiyatli kirdingiz! Qaytib kelganingizdan xursandmiz.", "success");
+        }
+
+        // Handle registration
+        function handleRegister(event) {
+            event.preventDefault();
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                showNotification("Parollar mos kelmadi!", "error");
+                return;
+            }
+            
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('registerEmail').value;
+            
+            currentUser = {
+                name: `${firstName} ${lastName}`,
+                email: email,
+                firstName: firstName,
+                lastName: lastName,
+                phone: "",
+                bio: "",
+                profileImage: `https://picsum.photos/seed/${email}/100/100`
+            };
+            
+            updateUIForLoggedInUser();
+            hideRegisterModal();
+            showNotification("Hisob muvaffaqiyatli yaratildi! Coworking Space'ga xush kelibsiz.", "success");
+        }
+
+        // Update UI for logged in user
+        function updateUIForLoggedInUser() {
+            const loginBtn = document.getElementById('loginBtn');
+            const profileSection = document.getElementById('profileSection');
+            const userName = document.getElementById('userName');
+            const userNameLarge = document.getElementById('userNameLarge');
+            const userEmail = document.getElementById('userEmail');
+            const profileImage = document.getElementById('profileImage');
+            const profileImageLarge = document.getElementById('profileImageLarge');
+            
+            if (loginBtn) loginBtn.classList.add('hidden');
+            if (profileSection) profileSection.classList.remove('hidden');
+            if (userName && currentUser.name) userName.textContent = currentUser.name;
+            if (userNameLarge && currentUser.name) userNameLarge.textContent = currentUser.name;
+            if (userEmail && currentUser.email) userEmail.textContent = currentUser.email;
+            if (profileImage && currentUser.profileImage) profileImage.src = currentUser.profileImage;
+            if (profileImageLarge && currentUser.profileImage) profileImageLarge.src = currentUser.profileImage;
+        }
+
+        // Profile dropdown functions
+        function toggleProfile() {
+            const dropdown = document.getElementById('profileDropdown');
+            if (dropdown) {
+                dropdown.classList.toggle('hidden');
+            }
+        }
+
+        // Profile settings modal
+        function showProfileSettings() {
+            document.getElementById('profileSettingsModal').classList.remove('hidden');
+            document.getElementById('profileSettingsModal').classList.add('flex');
+            document.getElementById('profileFirstName').value = currentUser.firstName;
+            document.getElementById('profileLastName').value = currentUser.lastName;
+            document.getElementById('profileEmail').value = currentUser.email;
+            document.getElementById('profilePhone').value = currentUser.phone || '';
+            document.getElementById('profileBio').value = currentUser.bio || '';
+            document.getElementById('profileSettingsImage').src = currentUser.profileImage;
+            toggleProfile();
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideProfileSettings() {
+            document.getElementById('profileSettingsModal').classList.add('hidden');
+            document.getElementById('profileSettingsModal').classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        function updateProfile(event) {
+            event.preventDefault();
+            currentUser.firstName = document.getElementById('profileFirstName').value;
+            currentUser.lastName = document.getElementById('profileLastName').value;
+            currentUser.email = document.getElementById('profileEmail').value;
+            currentUser.phone = document.getElementById('profilePhone').value;
+            currentUser.bio = document.getElementById('profileBio').value;
+            currentUser.name = `${currentUser.firstName} ${currentUser.lastName}`;
+            
+            updateUIForLoggedInUser();
+            hideProfileSettings();
+            showNotification("Profile updated successfully!", "success");
+        }
+
+        function previewProfileImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const imageUrl = e.target.result;
+                    document.getElementById('profileSettingsImage').src = imageUrl;
+                    currentUser.profileImage = imageUrl;
+                    updateUIForLoggedInUser();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Zone data for visual preview
+        const zoneData = {
+            'Ochiq Ishxona': {
+                image: 'media/images/zones/zone-open-workspace.jpg',
+                video: 'https://www.w3schools.com/html/mov_bbb.mp4',
+                description: 'Moslashuvchan o\'rindiqlar bilan hamkorlik muhiti',
+                seats: 20,
+                availableSeats: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+            },
+            'VR Uchrashuv Xonasi': {
+                image: 'media/images/zones/zone-vr-meeting.jpg',
+                video: 'https://www.w3schools.com/html/mov_bbb.mp4',
+                description: 'Golografik displeylar bilan virtual reallik uchrashuv maydoni',
+                seats: 10,
+                availableSeats: [1, 2, 3, 4, 5, 6, 7, 8]
+            },
+            'Shaxsiy Ofis': {
+                image: 'media/images/zones/zone-private-office.jpg',
+                video: 'https://www.w3schools.com/html/mov_bbb.mp4',
+                description: 'Aqlli shisha va premium imkoniyatlar bilan ovoz izolyatsiyali shaxsiy maydon',
+                seats: 4,
+                availableSeats: [1, 2, 3, 4]
+            },
+            'Ijodiy Zona': {
+                image: 'media/images/zones/zone-creative-studio.jpg',
+                video: 'https://www.w3schools.com/html/mov_bbb.mp4',
+                description: 'Panoramik manzara bilan brainstorming maydonlarida bean baglar va modulli divanlar',
+                seats: 12,
+                availableSeats: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+            },
+            'Texnika Lab': {
+                image: 'media/images/zones/zone-tech-lab.jpg',
+                video: 'https://www.w3schools.com/html/mov_bbb.mp4',
+                description: 'Rivojlanish vositalari va test muhitlari bilan yuqori samaradorlik ish stantsiyalari',
+                seats: 10,
+                availableSeats: [] // All booked
+            },
+            'Fokus Kabinalari': {
+                image: 'media/images/zones/zone-focus-pods.jpg',
+                video: 'https://www.w3schools.com/html/mov_bbb.mp4',
+                description: 'Chuqur ish va konsentratsiya uchun individual ovoz izolyatsiyali kabinalar',
+                seats: 6,
+                availableSeats: [1, 2, 3, 4, 5, 6]
+            }
+        };
+
+        // Load zones from localStorage and update zoneData
+        function loadZonesFromStorage() {
+            const storedZones = JSON.parse(localStorage.getItem('coworkingZones'));
+            if (storedZones) {
+                storedZones.forEach(zone => {
+                    if (!zoneData[zone.name]) {
+                        zoneData[zone.name] = {
+                            image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+                            video: 'https://www.w3schools.com/html/mov_bbb.mp4',
+                            description: 'Admin tomonidan qo\'shilgan zona',
+                            seats: zone.seats,
+                            availableSeats: Array.from({length: zone.seats}, (_, i) => i + 1)
+                        };
+                    }
+                });
+                // Add new zones to the page
+                addNewZonesToPage(storedZones);
+            }
+        }
+
+        // Add new zones to the zones section
+        function addNewZonesToPage(storedZones) {
+            const zonesContainer = document.querySelector('#zones .grid');
+            if (!zonesContainer) return;
+            
+            const existingZoneNames = ['Ochiq Ishxona', 'VR Uchrashuv Xonasi', 'Shaxsiy Ofis', 'Ijodiy Zona', 'Texnika Lab', 'Fokus Kabinalari'];
+            
+            storedZones.forEach(zone => {
+                if (!existingZoneNames.includes(zone.name)) {
+                    const statusColor = zone.status === 'active' ? 'green' : zone.status === 'maintenance' ? 'yellow' : 'red';
+                    const statusText = zone.status === 'active' ? 'Bosh' : zone.status === 'maintenance' ? 'Cheklangan' : 'Yopiq';
+                    const isDisabled = zone.status !== 'active' ? 'disabled' : '';
+                    
+                    const zoneCard = document.createElement('div');
+                    zoneCard.className = 'bg-gray-900/50 backdrop-blur rounded-xl border border-purple-500/30 overflow-hidden hover:border-purple-400/50 transition neon-glow';
+                    zoneCard.innerHTML = `
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="${zone.name}" class="w-full h-48 object-cover">
+                            <div class="absolute top-4 right-4 bg-${statusColor}-500 text-white px-3 py-1 rounded-full text-sm">
+                                ${statusText}
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">${zone.name}</h3>
+                            <p class="text-gray-400 mb-4">Admin tomonidan qo'shilgan zona</p>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="text-purple-400 font-bold">$${zone.price}/kun</div>
+                                <div class="text-gray-400 text-sm">
+                                    <i class="fas fa-users mr-1"></i>${zone.seats} o'rin
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2 mb-4">
+                                <i class="fas fa-wifi text-blue-400"></i>
+                                <i class="fas fa-coffee text-purple-400"></i>
+                                <i class="fas fa-plug text-green-400"></i>
+                                <i class="fas fa-desktop text-yellow-400"></i>
+                            </div>
+                            <button onclick="bookZone('${zone.name}', ${zone.price})" class="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white py-2 rounded-lg hover:from-purple-700 hover:to-blue-700 transition ${isDisabled}" ${isDisabled}>
+                                ${zone.status === 'active' ? 'Bron Qilish' : 'Mavjud emas'}
+                            </button>
+                        </div>
+                    `;
+                    zonesContainer.appendChild(zoneCard);
+                }
+            });
+        }
+
+        let selectedSeat = null;
+        let currentZoneName = '';
+
+        // Virtual Tour functions
+        function showVirtualTour() {
+            const modal = document.getElementById('virtualTourModal');
+            const video = document.getElementById('virtualTourVideo');
+            
+            // Set YouTube video URL with autoplay
+            video.src = 'https://www.youtube.com/embed/9hgJpQcW3d4?si=Eut9z37gc3ypCWt5&autoplay=1&rel=0&modestbranding=1&autohide=1&showinfo=0&controls=1&fs=1';
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideVirtualTour() {
+            const modal = document.getElementById('virtualTourModal');
+            const video = document.getElementById('virtualTourVideo');
+            
+            // Stop video by clearing src
+            video.src = '';
+            
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        function bookTour() {
+            hideVirtualTour();
+            if (!currentUser) {
+                showLoginModal();
+                showNotification("Virtual tur uchun bron qilish uchun tizimga kiring", "info");
+                return;
+            }
+            
+            // Create tour booking modal
+            const tourModal = `
+                <div class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center">
+                    <div class="bg-gray-900 rounded-xl border border-purple-500/30 p-8 max-w-md w-full mx-4 neon-glow">
+                        <div class="text-center mb-6">
+                            <i class="fas fa-vr-cardboard text-4xl text-purple-400 mb-4"></i>
+                            <h3 class="text-2xl font-bold text-white futuristic-text mb-2">Virtual Tur Broni</h3>
+                            <p class="text-gray-300">Coworking Space virtual turini bron qiling</p>
+                        </div>
+                        
+                        <form onsubmit="confirmTourBooking(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-gray-300 mb-2">Ism</label>
+                                <input type="text" value="${currentUser.name}" class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white" required>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-300 mb-2">Email</label>
+                                <input type="email" value="${currentUser.email}" class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white" required>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-300 mb-2">Telefon</label>
+                                <input type="tel" placeholder="+998 XX XXX-XX-XX" class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white" required>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-300 mb-2">Sana</label>
+                                <input type="date" class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white" required>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-300 mb-2">Vaqt</label>
+                                <select class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white" required>
+                                    <option value="">Vaqt tanlang</option>
+                                    <option value="09:00">09:00</option>
+                                    <option value="10:00">10:00</option>
+                                    <option value="11:00">11:00</option>
+                                    <option value="14:00">14:00</option>
+                                    <option value="15:00">15:00</option>
+                                    <option value="16:00">16:00</option>
+                                    <option value="17:00">17:00</option>
+                                </select>
+                            </div>
+                            
+                            <div class="flex space-x-3">
+                                <button type="submit" class="flex-1 bg-gradient-to-r from-purple-600 to-blue-600 text-white py-3 rounded-lg hover:from-purple-700 hover:to-blue-700 transition font-semibold neon-glow">
+                                    <i class="fas fa-check mr-2"></i>Bron Qilish
+                                </button>
+                                <button type="button" onclick="this.closest('.fixed').remove()" class="flex-1 bg-gray-700 text-white py-3 rounded-lg hover:bg-gray-600 transition">
+                                    Bekor qilish
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', tourModal);
+        }
+
+        function confirmTourBooking(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(event.target);
+            const tourData = {
+                id: Date.now(),
+                user: currentUser.name,
+                email: currentUser.email,
+                phone: formData.get('phone') || event.target.querySelector('input[type="tel"]').value,
+                date: formData.get('date') || event.target.querySelector('input[type="date"]').value,
+                time: formData.get('time') || event.target.querySelector('select').value,
+                type: 'virtual_tour',
+                status: 'confirmed',
+                timestamp: new Date().toISOString()
+            };
+            
+            // Save to localStorage
+            const tours = JSON.parse(localStorage.getItem('virtualTours')) || [];
+            tours.push(tourData);
+            localStorage.setItem('virtualTours', JSON.stringify(tours));
+            
+            // Add notification
+            notifications.unshift({
+                id: Date.now(),
+                text: `Virtual tur bron qilindi: ${currentUser.name} - ${tourData.date} ${tourData.time}`,
+                type: "success",
+                read: false
+            });
+            updateNotificationBadge();
+            
+            // Remove modal
+            event.target.closest('.fixed').remove();
+            
+            showNotification('Virtual tur muvaffaqiyatli bron qilindi!', 'success');
+        }
+
+        // Virtual Tour functions
+        function showVirtualTour() {
+            const modal = document.getElementById('virtualTourModal');
+            const video = document.getElementById('virtualTourVideo');
+            
+            if (!modal || !video) {
+                console.error('Virtual tour modal or video not found');
+                return;
+            }
+            
+            // Try local video first, fallback to YouTube
+            const localVideo = 'media/videos/tours/coworking-space-tour-4k.mp4';
+            const youtubeVideo = 'https://www.youtube.com/embed/9hgJpQcW3d4?si=Eut9z37gc3ypCWt5&autoplay=1&rel=0&modestbranding=1&autohide=1&showinfo=0&controls=1&fs=1';
+            
+            // Check if local video exists (for demo, we'll use YouTube)
+            video.src = youtubeVideo;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideVirtualTour() {
+            const modal = document.getElementById('virtualTourModal');
+            const video = document.getElementById('virtualTourVideo');
+            
+            if (!modal || !video) {
+                console.error('Virtual tour modal or video not found');
+                return;
+            }
+            
+            // Stop video by clearing src
+            video.src = '';
+            
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        function bookTour() {
+            hideVirtualTour();
+            if (!currentUser) {
+                showLoginModal();
+                showNotification("Virtual tur uchun bron qilish uchun tizimga kiring", "info");
+                return;
+            }
+            
+            // Create tour booking modal
+            const tourModal = `
+                <div class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center">
+                    <div class="bg-gray-900 rounded-xl border border-purple-500/30 p-8 max-w-md w-full mx-4 neon-glow">
+                        <div class="text-center mb-6">
+                            <i class="fas fa-vr-cardboard text-4xl text-purple-400 mb-4"></i>
+                            <h3 class="text-2xl font-bold text-white futuristic-text mb-2">Virtual Tur Broni</h3>
+                            <p class="text-gray-300">Coworking Space virtual turini bron qiling</p>
+                        </div>
+                        
+                        <form onsubmit="confirmTourBooking(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-gray-300 mb-2">Ism</label>
+                                <input type="text" value="${currentUser.name}" class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white" required>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-300 mb-2">Email</label>
+                                <input type="email" value="${currentUser.email}" class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white" required>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-300 mb-2">Telefon</label>
+                                <input type="tel" placeholder="+998 XX XXX-XX-XX" class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white" required>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-300 mb-2">Sana</label>
+                                <input type="date" class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white" required>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-300 mb-2">Vaqt</label>
+                                <select class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg focus:outline-none focus:border-purple-400 text-white" required>
+                                    <option value="">Vaqt tanlang</option>
+                                    <option value="09:00">09:00</option>
+                                    <option value="10:00">10:00</option>
+                                    <option value="11:00">11:00</option>
+                                    <option value="14:00">14:00</option>
+                                    <option value="15:00">15:00</option>
+                                    <option value="16:00">16:00</option>
+                                    <option value="17:00">17:00</option>
+                                </select>
+                            </div>
+                            
+                            <div class="flex space-x-3">
+                                <button type="submit" class="flex-1 bg-gradient-to-r from-purple-600 to-blue-600 text-white py-3 rounded-lg hover:from-purple-700 hover:to-blue-700 transition font-semibold neon-glow">
+                                    <i class="fas fa-check mr-2"></i>Bron Qilish
+                                </button>
+                                <button type="button" onclick="this.closest('.fixed').remove()" class="flex-1 bg-gray-700 text-white py-3 rounded-lg hover:bg-gray-600 transition">
+                                    Bekor qilish
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', tourModal);
+        }
+
+        function confirmTourBooking(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(event.target);
+            const tourData = {
+                id: Date.now(),
+                user: currentUser.name,
+                email: currentUser.email,
+                phone: formData.get('phone') || event.target.querySelector('input[type="tel"]').value,
+                date: formData.get('date') || event.target.querySelector('input[type="date"]').value,
+                time: formData.get('time') || event.target.querySelector('select').value,
+                type: 'virtual_tour',
+                status: 'confirmed',
+                timestamp: new Date().toISOString()
+            };
+            
+            // Save to localStorage
+            const tours = JSON.parse(localStorage.getItem('virtualTours')) || [];
+            tours.push(tourData);
+            localStorage.setItem('virtualTours', JSON.stringify(tours));
+            
+            // Add notification
+            notifications.unshift({
+                id: Date.now(),
+                text: `Virtual tur bron qilindi: ${currentUser.name} - ${tourData.date} ${tourData.time}`,
+                type: "success",
+                read: false
+            });
+            updateNotificationBadge();
+            
+            // Remove modal
+            event.target.closest('.fixed').remove();
+            
+            showNotification('Virtual tur muvaffaqiyatli bron qilindi!', 'success');
+        }
+
+        let currentBookingPrice = 0;
+
+        function bookZone(zoneName, price) {
+            if (!currentUser) {
+                showLoginModal();
+                showNotification("Iltimos, zona bron qilish uchun tizimga kiring", "info");
+                return;
+            }
+            
+            currentBookingPrice = price;
+            currentZoneName = zoneName;
+            document.getElementById('bookingZone').value = zoneName;
+            document.getElementById('pricePerHour').textContent = `$${price}`;
+            
+            // Update visual preview
+            const zoneInfo = zoneData[zoneName];
+            if (zoneInfo) {
+                document.getElementById('zonePreviewImage').src = zoneInfo.image;
+                document.getElementById('zonePreviewName').textContent = zoneName;
+                document.getElementById('zonePreviewDesc').textContent = zoneInfo.description;
+                document.getElementById('zonePriceDisplay').textContent = `$${price}/soat`;
+                
+                // Generate seat map
+                generateSeatMap(zoneInfo.seats, zoneInfo.availableSeats);
+            }
+            
+            updateBookingPrice();
+            
+            document.getElementById('bookingModal').classList.remove('hidden');
+            document.getElementById('bookingModal').classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function generateSeatMap(totalSeats, availableSeats) {
+            const seatMap = document.getElementById('seatMap');
+            seatMap.innerHTML = '';
+            
+            for (let i = 1; i <= totalSeats; i++) {
+                const isAvailable = availableSeats.includes(i);
+                const seatDiv = document.createElement('div');
+                seatDiv.className = `w-12 h-12 rounded-lg flex items-center justify-center cursor-pointer transition-all transform hover:scale-110 ${
+                    isAvailable ? 'bg-green-500/80 hover:bg-green-600 text-white border-2 border-green-400' : 'bg-red-500/80 text-gray-300 cursor-not-allowed border-2 border-red-400'
+                }`;
+                seatDiv.textContent = i;
+                seatDiv.onclick = () => selectSeat(i, isAvailable);
+                seatMap.appendChild(seatDiv);
+            }
+            
+            // Update zone statistics
+            document.getElementById('totalSeats').textContent = totalSeats;
+            document.getElementById('availableSeats').textContent = availableSeats.length;
+        }
+
+        function selectSeat(seatNumber, isAvailable) {
+            if (!isAvailable) {
+                showNotification("Bu o'rindiq allaqachon band!", "error");
+                return;
+            }
+            
+            // Remove previous selection
+            document.querySelectorAll('#seatMap > div').forEach(seat => {
+                seat.classList.remove('bg-yellow-500', 'hover:bg-yellow-600', 'border-yellow-400');
+                if (!seat.classList.contains('bg-red-500')) {
+                    seat.classList.add('bg-green-500/80', 'hover:bg-green-600', 'border-green-400');
+                }
+            });
+            
+            // Add new selection
+            const selectedSeatElement = document.querySelector(`#seatMap > div:nth-child(${seatNumber})`);
+            if (selectedSeatElement) {
+                selectedSeatElement.classList.remove('bg-green-500/80', 'hover:bg-green-600', 'border-green-400');
+                selectedSeatElement.classList.add('bg-yellow-500', 'hover:bg-yellow-600', 'border-yellow-400');
+            }
+            
+            selectedSeat = seatNumber;
+            document.getElementById('selectedSeat').value = `O'rindiq ${seatNumber}`;
+            document.getElementById('seatNumber').textContent = `O'rindiq ${seatNumber}`;
+            document.getElementById('selectedSeatDisplay').textContent = seatNumber;
+        }
+
+        function playZoneVideo() {
+            const video = document.getElementById('zoneVideo');
+            if (video) {
+                video.play();
+            }
+        }
+
+        function hideBookingModal() {
+            document.getElementById('bookingModal').classList.add('hidden');
+            document.getElementById('bookingModal').classList.remove('flex');
+            document.body.style.overflow = 'auto';
+            selectedSeat = null;
+        }
+
+        function updateBookingPrice() {
+            const duration = parseInt(document.getElementById('bookingDuration').value);
+            const people = parseInt(document.getElementById('bookingPeople').value);
+            const total = currentBookingPrice * duration * people;
+            
+            document.getElementById('durationHours').textContent = `${duration} soat`;
+            document.getElementById('totalPrice').textContent = `$${total}`;
+        }
+
+        function confirmBooking(event) {
+            event.preventDefault();
+            
+            if (!selectedSeat) {
+                showNotification("Iltimos, o'rindiq tanlang!", "error");
+                return;
+            }
+            
+            const booking = {
+                id: Date.now(),
+                zone: document.getElementById('bookingZone').value,
+                date: document.getElementById('bookingDate').value,
+                time: document.getElementById('bookingTime').value,
+                duration: document.getElementById('bookingDuration').value,
+                people: document.getElementById('bookingPeople').value,
+                seat: selectedSeat,
+                total: document.getElementById('totalPrice').textContent
+            };
+            
+            userBookings.push(booking);
+            hideBookingModal();
+            showNotification(`Bron muvaffaqiyatli tasdiqlandi! ${booking.zone} - ${booking.date} - O'rindiq ${booking.seat}`, "success");
+            
+            // Add notification
+            notifications.unshift({
+                id: Date.now(),
+                text: `Yangi bron: ${booking.zone} - ${booking.date} - O'rindiq ${booking.seat}`,
+                type: "success",
+                read: false
+            });
+            updateNotificationBadge();
+        }
+
+        // Notification functions
+        function toggleNotifications() {
+            showNotifications();
+        }
+
+        function showNotifications() {
+            const notificationList = notifications.map(n => 
+                `<div class="p-3 border-b border-gray-700 hover:bg-gray-800 transition">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <p class="text-white text-sm">${n.text}</p>
+                            <span class="text-xs text-gray-400">${n.type}</span>
+                        </div>
+                        ${!n.read ? '<div class="w-2 h-2 bg-blue-500 rounded-full ml-2"></div>' : ''}
+                    </div>
+                </div>`
+            ).join('');
+            
+            const modal = `
+                <div class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center">
+                    <div class="bg-gray-900 rounded-xl border border-purple-500/30 p-6 max-w-md w-full mx-4 neon-glow">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold text-white futuristic-text">Notifications</h3>
+                            <button onclick="this.closest('.fixed').remove()" class="text-gray-400 hover:text-white transition">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="max-h-96 overflow-y-auto">
+                            ${notificationList || '<p class="text-gray-400 text-center">No notifications</p>'}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', modal);
+        }
+
+        function updateNotificationBadge() {
+            const unreadCount = notifications.filter(n => !n.read).length;
+            const badge = document.getElementById('notificationBadge');
+            if (unreadCount > 0) {
+                badge.textContent = unreadCount;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function showNotification(message, type = "info") {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-20 right-4 z-50 p-4 rounded-lg shadow-lg max-w-sm transform transition-all duration-300 translate-x-full`;
+            
+            const colors = {
+                success: 'bg-green-600',
+                error: 'bg-red-600',
+                info: 'bg-blue-600'
+            };
+            
+            notification.classList.add(colors[type] || colors.info);
+            notification.innerHTML = `
+                <div class="flex items-center text-white">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'} mr-3"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Subscription management
+        function showSubscriptions() {
+            const modal = `
+                <div class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center">
+                    <div class="bg-gray-900 rounded-xl border border-purple-500/30 p-8 max-w-md w-full mx-4 neon-glow">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-2xl font-bold text-white futuristic-text">Subscriptions</h3>
+                            <button onclick="this.closest('.fixed').remove()" class="text-gray-400 hover:text-white transition">
+                                <i class="fas fa-times text-xl"></i>
+                            </button>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="bg-gray-800/50 p-4 rounded-lg border border-purple-500/30">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h4 class="text-white font-semibold">Tech Starter</h4>
+                                    <span class="text-green-400 text-sm">Active</span>
+                                </div>
+                                <p class="text-gray-400 text-sm mb-2">$299/month</p>
+                                <button class="w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition">
+                                    Manage Plan
+                                </button>
+                            </div>
+                            <div class="text-center text-gray-400">
+                                <p class="text-sm">Upgrade your plan for more benefits!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modal);
+            toggleProfile();
+        }
+
+        // Booking history
+        function showBookings() {
+            const bookingList = userBookings.map(booking => `
+                <div class="bg-gray-800/50 p-4 rounded-lg border border-purple-500/30">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="text-white font-semibold">${booking.zone}</h4>
+                        <span class="text-purple-400 font-bold">${booking.total}</span>
+                    </div>
+                    <div class="text-gray-400 text-sm space-y-1">
+                        <p><i class="fas fa-calendar mr-2"></i>${booking.date}</p>
+                        <p><i class="fas fa-clock mr-2"></i>${booking.time} (${booking.duration} hours)</p>
+                        <p><i class="fas fa-users mr-2"></i>${booking.people} people</p>
+                    </div>
+                </div>
+            `).join('');
+            
+            const modal = `
+                <div class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center">
+                    <div class="bg-gray-900 rounded-xl border border-purple-500/30 p-8 max-w-md w-full mx-4 neon-glow max-h-[80vh] overflow-y-auto">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-2xl font-bold text-white futuristic-text">My Bookings</h3>
+                            <button onclick="this.closest('.fixed').remove()" class="text-gray-400 hover:text-white transition">
+                                <i class="fas fa-times text-xl"></i>
+                            </button>
+                        </div>
+                        <div class="space-y-4">
+                            ${bookingList || '<p class="text-gray-400 text-center">No bookings yet</p>'}
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modal);
+            toggleProfile();
+        }
+
+        // Chat with Admin functions
+        let userAdminChat = JSON.parse(localStorage.getItem('userAdminChat')) || {};
+
+        function showChatWithAdmin() {
+            if (!currentUser) {
+                showLoginModal();
+                showNotification("Iltimos, admin bilan chat qilish uchun tizimga kiring", "info");
+                return;
+            }
+            
+            document.getElementById('chatWithAdminModal').classList.remove('hidden');
+            document.getElementById('chatWithAdminModal').classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            
+            loadAdminChatMessages();
+            markAdminMessagesAsRead();
+            updateAdminChatBadge();
+        }
+
+        function hideChatWithAdmin() {
+            document.getElementById('chatWithAdminModal').classList.add('hidden');
+            document.getElementById('chatWithAdminModal').classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        function loadAdminChatMessages() {
+            const chatMessages = document.getElementById('adminChatMessages');
+            const userChatKey = currentUser.email;
+            const messages = userAdminChat[userChatKey] || [];
+            
+            if (messages.length === 0) {
+                chatMessages.innerHTML = `
+                    <div class="text-center py-8">
+                        <i class="fas fa-comments text-4xl text-gray-500 mb-4"></i>
+                        <p class="text-gray-400">Hali xabarlarsiz. Admin bilan suhbat boshlang!</p>
+                        <p class="text-gray-500 text-sm mt-2">Savolingiz bo'lsa, yozib yuboring</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            chatMessages.innerHTML = messages.map(msg => `
+                <div class="flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'} mb-3">
+                    <div class="max-w-xs lg:max-w-md">
+                        <div class="bg-${msg.sender === 'user' ? 'purple-600' : 'gray-700'} p-3 rounded-lg">
+                            <p class="text-white text-sm">${msg.text}</p>
+                            <p class="text-gray-300 text-xs mt-1">${new Date(msg.timestamp).toLocaleTimeString()}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Scroll to bottom with a small delay to ensure rendering
+            setTimeout(() => {
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 100);
+        }
+
+        function sendAdminMessage() {
+            const input = document.getElementById('adminChatInput');
+            const messageText = input.value.trim();
+            
+            if (!messageText || !currentUser) {
+                if (!currentUser) {
+                    showNotification("Iltimos, avval tizimga kiring", "info");
+                }
+                return;
+            }
+            
+            const userChatKey = currentUser.email;
+            if (!userAdminChat[userChatKey]) {
+                userAdminChat[userChatKey] = [];
+            }
+            
+            // Add user message
+            userAdminChat[userChatKey].push({
+                sender: 'user',
+                text: messageText,
+                timestamp: new Date().toISOString(),
+                read: false
+            });
+            
+            // Save to localStorage
+            localStorage.setItem('userAdminChat', JSON.stringify(userAdminChat));
+            
+            // Clear input and reload messages
+            input.value = '';
+            loadAdminChatMessages();
+            
+            // Simulate admin response
+            setTimeout(() => {
+                const adminResponses = [
+                    "Rahmat xabaringiz uchun! Tez orada javob beraman.",
+                    "Sizning so'rovingiz qabul qilindi. Yordam berishga tayyorman.",
+                    "Keling, sizning muammoni ko'rib chiqaylik.",
+                    "Tushunarli. Qo'shimcha ma'lumot bera olasizmi?",
+                    "Ajoyib savol! Buni ko'rib chiqaman.",
+                    "Sizning muammoingizni hal qilishga harakat qilaman.",
+                    "Qo'shimcha savollaringiz bormi?",
+                    "Bu haqida batafsil ma'lumot bera olaman."
+                ];
+                
+                const randomResponse = adminResponses[Math.floor(Math.random() * adminResponses.length)];
+                
+                userAdminChat[userChatKey].push({
+                    sender: 'admin',
+                    text: randomResponse,
+                    timestamp: new Date().toISOString(),
+                    read: false
+                });
+                
+                localStorage.setItem('userAdminChat', JSON.stringify(userAdminChat));
+                loadAdminChatMessages();
+                updateAdminChatBadge();
+                showNotification('Admindan javob keldi!', 'success');
+            }, 1500);
+        }
+
+        function handleAdminChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendAdminMessage();
+            }
+        }
+
+        function updateAdminChatBadge() {
+            const badge = document.getElementById('adminChatBadge');
+            const userChatKey = currentUser ? currentUser.email : null;
+            
+            if (!userChatKey) {
+                badge.classList.add('hidden');
+                return;
+            }
+            
+            const messages = userAdminChat[userChatKey] || [];
+            const unreadCount = messages.filter(msg => msg.sender === 'admin' && !msg.read).length;
+            
+            if (unreadCount > 0) {
+                badge.textContent = unreadCount;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        // Mark messages as read when chat is opened
+        function markAdminMessagesAsRead() {
+            const userChatKey = currentUser ? currentUser.email : null;
+            if (!userChatKey) return;
+            
+            const messages = userAdminChat[userChatKey] || [];
+            messages.forEach(msg => {
+                if (msg.sender === 'admin') {
+                    msg.read = true;
+                }
+            });
+            
+            localStorage.setItem('userAdminChat', JSON.stringify(userAdminChat));
+            updateAdminChatBadge();
+        }
+
+        // Update admin chat badge when user logs in
+        const originalUpdateUIForLoggedInUser = updateUIForLoggedInUser;
+        updateUIForLoggedInUser = function() {
+            originalUpdateUIForLoggedInUser();
+            updateAdminChatBadge();
+        };
+        function logout() {
+            currentUser = null;
+            userBookings = [];
+            const loginBtn = document.getElementById('loginBtn');
+            const profileSection = document.getElementById('profileSection');
+            
+            if (loginBtn) loginBtn.classList.remove('hidden');
+            if (profileSection) profileSection.classList.add('hidden');
+            
+            toggleProfile();
+            showNotification("Muvaffaqiyatli chiqdingiz", "info");
+        }
+
+        // Close modals when clicking outside
+        const loginModal = document.getElementById('loginModal');
+        const registerModal = document.getElementById('registerModal');
+        const bookingModal = document.getElementById('bookingModal');
+        const profileSettingsModal = document.getElementById('profileSettingsModal');
+        const subscribeModal = document.getElementById('subscribeModal');
+        const chatWithAdminModal = document.getElementById('chatWithAdminModal');
+        const virtualTourModal = document.getElementById('virtualTourModal');
+        
+        if (loginModal) {
+            loginModal.addEventListener('click', function(e) {
+                if (e.target === this) hideLoginModal();
+            });
+        }
+
+        if (registerModal) {
+            registerModal.addEventListener('click', function(e) {
+                if (e.target === this) hideRegisterModal();
+            });
+        }
+
+        if (bookingModal) {
+            bookingModal.addEventListener('click', function(e) {
+                if (e.target === this) hideBookingModal();
+            });
+        }
+
+        if (profileSettingsModal) {
+            profileSettingsModal.addEventListener('click', function(e) {
+                if (e.target === this) hideProfileSettings();
+            });
+        }
+
+        if (subscribeModal) {
+            subscribeModal.addEventListener('click', function(e) {
+                if (e.target === this) hideSubscribeModal();
+            });
+        }
+
+        if (chatWithAdminModal) {
+            chatWithAdminModal.addEventListener('click', function(e) {
+                if (e.target === this) hideChatWithAdmin();
+            });
+        }
+
+        if (virtualTourModal) {
+            virtualTourModal.addEventListener('click', function(e) {
+                if (e.target === this) hideVirtualTour();
+            });
+        }
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load zones from localStorage
+            loadZonesFromStorage();
+            
+            // Update booking price when duration or people change
+            const bookingDuration = document.getElementById('bookingDuration');
+            const bookingPeople = document.getElementById('bookingPeople');
+            
+            if (bookingDuration) {
+                bookingDuration.addEventListener('change', updateBookingPrice);
+                bookingDuration.addEventListener('input', updateBookingPrice);
+            }
+            if (bookingPeople) {
+                bookingPeople.addEventListener('change', updateBookingPrice);
+                bookingPeople.addEventListener('input', updateBookingPrice);
+            }
+
+            // Close profile dropdown when clicking outside
+            document.addEventListener('click', function(e) {
+                const profileSection = document.getElementById('profileSection');
+                const profileDropdown = document.getElementById('profileDropdown');
+                
+                if (profileSection && profileDropdown && !profileSection.contains(e.target) && !profileDropdown.classList.contains('hidden')) {
+                    profileDropdown.classList.add('hidden');
+                }
+            });
+
+            // Form submission handler for contact form
+            const contactForm = document.querySelector('#contact form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Get form data
+                    const formData = new FormData(this);
+                    const messageData = {
+                        id: Date.now(),
+                        firstName: this.querySelector('input[placeholder="John"]').value,
+                        lastName: this.querySelector('input[placeholder="Doe"]').value,
+                        email: this.querySelector('input[type="email"]').value,
+                        phone: this.querySelector('input[type="tel"]').value,
+                        interest: this.querySelector('select').value,
+                        message: this.querySelector('textarea').value,
+                        timestamp: new Date().toISOString(),
+                        status: 'unread',
+                        type: 'contact'
+                    };
+                    
+                    // Save to localStorage
+                    saveMessageToStorage(messageData);
+                    
+                    showNotification('Rahmat! Siz bilan tez orada aloqaga chiqamiz.', 'success');
+                    this.reset();
+                });
+            }
+
+            // Save message to localStorage
+            function saveMessageToStorage(messageData) {
+                const messages = JSON.parse(localStorage.getItem('contactMessages')) || [];
+                messages.push(messageData);
+                localStorage.setItem('contactMessages', JSON.stringify(messages));
+            }
+
+            // Initialize notification badge
+            updateNotificationBadge();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# This is a placeholder file for the 4K virtual tour video
+# Replace this with your actual 4K virtual tour video file
+# File should be named: coworking-space-tour-4k.mp4
+# Recommended specifications:
+# - Resolution: 3840x2160 (4K)
+# - Format: MP4 (H.264)
+# - Duration: 2-5 minutes
+# - Frame Rate: 30fps
+# - Bitrate: 8-15 Mbps
+
+# For now, the YouTube video will be used as fallback
+# YouTube URL: https://www.youtube.com/embed/9hgJpQcW3d4?si=Eut9z37gc3ypCWt5

@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Coworking Space</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e57c2 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(123, 87, 194, 0.5), 0 0 40px rgba(123, 87, 194, 0.3);
+        }
+        .futuristic-text {
+            text-shadow: 0 0 10px rgba(123, 87, 194, 0.5);
+        }
+        
+        /* Responsive improvements */
+        @media (max-width: 768px) {
+            .container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            
+            .neon-glow {
+                box-shadow: 0 0 10px rgba(123, 87, 194, 0.3), 0 0 20px rgba(123, 87, 194, 0.2);
+            }
+            
+            .futuristic-text {
+                text-shadow: 0 0 5px rgba(123, 87, 194, 0.3);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding-left: 0.75rem;
+                padding-right: 0.75rem;
+            }
+            
+            .text-4xl {
+                font-size: 2rem;
+            }
+            
+            .text-3xl {
+                font-size: 1.75rem;
+            }
+            
+            .text-2xl {
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* Mobile navigation improvements */
+        @media (max-width: 640px) {
+            .admin-nav {
+                padding: 0.5rem 0;
+            }
+            
+            .admin-nav-container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+                padding-top: 0.75rem;
+                padding-bottom: 0.75rem;
+            }
+            
+            .admin-nav .text-2xl {
+                font-size: 1.25rem;
+            }
+        }
+        
+        /* Table responsive fixes */
+        @media (max-width: 768px) {
+            .overflow-x-auto {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            table {
+                min-width: 600px;
+            }
+            
+            .table-container {
+                position: relative;
+            }
+        }
+        
+        /* Grid responsive fixes */
+        @media (max-width: 768px) {
+            .grid.md\\:grid-cols-2 {
+                grid-template-columns: 1fr;
+            }
+            
+            .grid.md\\:grid-cols-3 {
+                grid-template-columns: 1fr;
+            }
+            
+            .grid.md\\:grid-cols-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .grid.md\\:grid-cols-4 {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Form responsive improvements */
+        @media (max-width: 640px) {
+            .space-x-4 {
+                gap: 0.5rem;
+            }
+            
+            .space-x-2 {
+                gap: 0.25rem;
+            }
+            
+            .flex.space-x-4 {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .flex.space-x-2 {
+                flex-direction: column;
+                gap: 0.25rem;
+            }
+        }
+        
+        /* Tab responsive improvements */
+        @media (max-width: 640px) {
+            .flex.space-x-4.mb-6 {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            
+            .tab-btn {
+                font-size: 0.875rem;
+                padding: 0.5rem 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-900">
+    <!-- Admin Navigation -->
+    <nav class="bg-gray-900/90 backdrop-blur shadow-lg z-50 border-b border-purple-500/30 admin-nav">
+        <div class="container mx-auto px-6 py-4 admin-nav-container">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold text-white futuristic-text">
+                    <i class="fas fa-shield-alt mr-2 text-purple-400"></i>Admin Panel
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-gray-300 hidden sm:inline">Admin</span>
+                    <button onclick="logout()" class="text-red-400 hover:text-red-300 transition">
+                        <i class="fas fa-sign-out-alt"></i> 
+                        <span class="hidden sm:inline ml-1">Chiqish</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Dashboard -->
+    <div class="container mx-auto px-6 py-8">
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-8">
+            <div class="bg-gradient-to-br from-blue-600 to-blue-800 text-white rounded-xl p-4 md:p-6 neon-glow">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-blue-100 text-sm md:text-base">Foydalanuvchilar</p>
+                        <p class="text-2xl md:text-3xl font-bold" id="totalUsers">0</p>
+                    </div>
+                    <i class="fas fa-users text-2xl md:text-3xl text-blue-300"></i>
+                </div>
+            </div>
+            
+            <div class="bg-gradient-to-br from-green-600 to-green-800 text-white rounded-xl p-4 md:p-6 neon-glow">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-green-100 text-sm md:text-base">Bronlar</p>
+                        <p class="text-2xl md:text-3xl font-bold" id="totalBookings">0</p>
+                    </div>
+                    <i class="fas fa-calendar-check text-2xl md:text-3xl text-green-300"></i>
+                </div>
+            </div>
+            
+            <div class="bg-gradient-to-br from-purple-600 to-purple-800 text-white rounded-xl p-4 md:p-6 neon-glow">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-purple-100 text-sm md:text-base">Obunachilar</p>
+                        <p class="text-2xl md:text-3xl font-bold" id="totalSubscribers">0</p>
+                    </div>
+                    <i class="fas fa-crown text-2xl md:text-3xl text-purple-300"></i>
+                </div>
+            </div>
+            
+            <div class="bg-gradient-to-br from-orange-600 to-orange-800 text-white rounded-xl p-4 md:p-6 neon-glow">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-orange-100 text-sm md:text-base">Kunlik Daromad</p>
+                        <p class="text-2xl md:text-3xl font-bold" id="dailyRevenue">$0</p>
+                    </div>
+                    <i class="fas fa-dollar-sign text-2xl md:text-3xl text-orange-300"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Management Tabs -->
+        <div class="bg-gray-800/50 backdrop-blur rounded-xl border border-purple-500/30 p-4 md:p-6">
+            <div class="flex flex-wrap gap-2 md:gap-4 mb-6 border-b border-gray-700">
+                <button onclick="showTab('users')" class="tab-btn px-3 py-2 md:px-4 text-purple-400 border-b-2 border-purple-400 font-semibold text-sm md:text-base">
+                    <i class="fas fa-users mr-1 md:mr-2"></i><span class="hidden sm:inline">Foydalanuvchilar</span><span class="sm:hidden">Foydalanuvchilar</span>
+                </button>
+                <button onclick="showTab('bookings')" class="tab-btn px-3 py-2 md:px-4 text-gray-400 hover:text-white transition text-sm md:text-base">
+                    <i class="fas fa-calendar-check mr-1 md:mr-2"></i><span class="hidden sm:inline">Bronlar</span><span class="sm:hidden">Bronlar</span>
+                </button>
+                <button onclick="showTab('zones')" class="tab-btn px-3 py-2 md:px-4 text-gray-400 hover:text-white transition text-sm md:text-base">
+                    <i class="fas fa-map mr-1 md:mr-2"></i><span class="hidden sm:inline">Zonalar</span><span class="sm:hidden">Zonalar</span>
+                </button>
+                <button onclick="showTab('subscribers')" class="tab-btn px-3 py-2 md:px-4 text-gray-400 hover:text-white transition text-sm md:text-base">
+                    <i class="fas fa-crown mr-1 md:mr-2"></i><span class="hidden sm:inline">Obunachilar</span><span class="sm:hidden">Obunachilar</span>
+                </button>
+                <button onclick="showTab('messages')" class="tab-btn px-3 py-2 md:px-4 text-gray-400 hover:text-white transition text-sm md:text-base">
+                    <i class="fas fa-envelope mr-1 md:mr-2"></i><span class="hidden sm:inline">Xabarlarni Boshqarish</span><span class="sm:hidden">Xabarlar</span>
+                </button>
+            </div>
+
+            <!-- Users Tab -->
+            <div id="usersTab" class="tab-content">
+                <h3 class="text-xl font-bold text-white mb-4">Foydalanuvchilar</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="border-b border-gray-700">
+                                <th class="p-3 text-gray-400">ID</th>
+                                <th class="p-3 text-gray-400">Ism</th>
+                                <th class="p-3 text-gray-400">Email</th>
+                                <th class="p-3 text-gray-400">Telefon</th>
+                                <th class="p-3 text-gray-400">Status</th>
+                                <th class="p-3 text-gray-400">Amallar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- Users will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Bookings Tab -->
+            <div id="bookingsTab" class="tab-content hidden">
+                <h3 class="text-xl font-bold text-white mb-4">Bronlar</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="border-b border-gray-700">
+                                <th class="p-3 text-gray-400">ID</th>
+                                <th class="p-3 text-gray-400">Foydalanuvchi</th>
+                                <th class="p-3 text-gray-400">Zona</th>
+                                <th class="p-3 text-gray-400">Sana</th>
+                                <th class="p-3 text-gray-400">Vaqt</th>
+                                <th class="p-3 text-gray-400">Narx</th>
+                                <th class="p-3 text-gray-400">Status</th>
+                                <th class="p-3 text-gray-400">Amallar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingsTableBody">
+                            <!-- Bookings will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Zones Tab -->
+            <div id="zonesTab" class="tab-content hidden">
+                <h3 class="text-xl font-bold text-white mb-4">Zonalar Boshqaruvi</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <h4 class="text-lg font-semibold text-white">Zonalar Ro'yxati</h4>
+                        <div id="zonesList">
+                            <!-- Zones will be loaded here -->
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <h4 class="text-lg font-semibold text-white">Zona Qo'shish/Tahrirlash</h4>
+                        <form id="zoneForm" class="space-y-4">
+                            <input type="hidden" id="zoneId">
+                            <div>
+                                <label class="block text-white font-semibold mb-2">Nomi</label>
+                                <input type="text" id="zoneName" class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg text-white">
+                            </div>
+                            <div>
+                                <label class="block text-white font-semibold mb-2">Narx</label>
+                                <input type="number" id="zonePrice" class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg text-white">
+                            </div>
+                            <div>
+                                <label class="block text-white font-semibold mb-2">Jami o'rindiqlar</label>
+                                <input type="number" id="zoneSeats" class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg text-white">
+                            </div>
+                            <div>
+                                <label class="block text-white font-semibold mb-2">Status</label>
+                                <select id="zoneStatus" class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg text-white">
+                                    <option value="active">Faol</option>
+                                    <option value="maintenance">Ta'mirlash</option>
+                                    <option value="closed">Yopiq</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition">
+                                <i class="fas fa-save mr-2"></i>Saqlash
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subscribers Tab -->
+            <div id="subscribersTab" class="tab-content hidden">
+                <h3 class="text-xl font-bold text-white mb-4">Obunachilar</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="border-b border-gray-700">
+                                <th class="p-3 text-gray-400">ID</th>
+                                <th class="p-3 text-gray-400">Ism</th>
+                                <th class="p-3 text-gray-400">Email</th>
+                                <th class="p-3 text-gray-400">Telefon</th>
+                                <th class="p-3 text-gray-400">Reja</th>
+                                <th class="p-3 text-gray-400">Boshlanish</th>
+                                <th class="p-3 text-gray-400">Tugash</th>
+                                <th class="p-3 text-gray-400">Status</th>
+                                <th class="p-3 text-gray-400">Amallar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="subscribersTableBody">
+                            <!-- Subscribers will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Messages Tab -->
+            <div id="messagesTab" class="tab-content hidden">
+                <h3 class="text-xl font-bold text-white mb-4">Xabarlarni Boshqarish</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Messages List -->
+                    <div class="space-y-4">
+                        <h4 class="text-lg font-semibold text-white">Kelayotgan Xabarlarni</h4>
+                        <div id="messagesList" class="space-y-3 max-h-96 overflow-y-auto">
+                            <!-- Messages will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Chat Interface -->
+                    <div class="space-y-4">
+                        <h4 class="text-lg font-semibold text-white">Javob Yozish</h4>
+                        <div id="chatInterface" class="bg-gray-800/50 p-4 rounded-lg border border-purple-500/30">
+                            <div id="selectedMessageInfo" class="mb-4 p-3 bg-gray-700/50 rounded-lg">
+                                <p class="text-gray-400 text-sm">Xabar tanlanmagan</p>
+                            </div>
+                            
+                            <!-- Chat Messages -->
+                            <div id="chatMessages" class="h-64 overflow-y-auto mb-4 space-y-2">
+                                <!-- Chat messages will appear here -->
+                            </div>
+                            
+                            <!-- Reply Form -->
+                            <div class="space-y-3">
+                                <textarea id="replyMessage" class="w-full px-4 py-3 bg-gray-800/50 border border-purple-500/30 rounded-lg text-white placeholder-gray-500" rows="3" placeholder="Javob yozing..."></textarea>
+                                <div class="flex space-x-2">
+                                    <button onclick="sendReply()" class="flex-1 bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition">
+                                        <i class="fas fa-paper-plane mr-2"></i>Javob Yuborish
+                                    </button>
+                                    <button onclick="markAsRead()" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition">
+                                        <i class="fas fa-check mr-2"></i>O'qilgan deb belgilash
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mock data for demonstration
+        let users = [
+            { id: 1, name: "John Doe", email: "john@example.com", phone: "+1234567890", status: "active" },
+            { id: 2, name: "Jane Smith", email: "jane@example.com", phone: "+0987654321", status: "active" },
+            { id: 3, name: "Bob Johnson", email: "bob@example.com", phone: "+1122334455", status: "inactive" }
+        ];
+
+        let bookings = [
+            { id: 1, user: "John Doe", zone: "Ochiq Ishxona", date: "2024-03-05", time: "10:00", price: "$25", status: "confirmed" },
+            { id: 2, user: "Jane Smith", zone: "VR Uchrashuv Xonasi", date: "2024-03-06", time: "14:00", price: "$75", status: "pending" },
+            { id: 3, user: "Bob Johnson", zone: "Shaxsiy Ofis", date: "2024-03-07", time: "09:00", price: "$150", status: "confirmed" }
+        ];
+
+        // Load messages from localStorage
+        let messages = JSON.parse(localStorage.getItem('contactMessages')) || [];
+        let selectedMessage = null;
+        let chatHistory = JSON.parse(localStorage.getItem('chatHistory')) || {};
+
+        function loadMessages() {
+            const messagesList = document.getElementById('messagesList');
+            if (messages.length === 0) {
+                messagesList.innerHTML = '<p class="text-gray-400 text-center">Xabarlarsiz</p>';
+                return;
+            }
+            
+            messagesList.innerHTML = messages.map(msg => `
+                <div class="bg-gray-800/50 p-4 rounded-lg border border-purple-500/30 cursor-pointer hover:border-purple-400/50 transition ${msg.status === 'unread' ? 'border-l-4 border-l-blue-500' : ''}" onclick="selectMessage(${msg.id})">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <h5 class="text-white font-semibold">${msg.firstName} ${msg.lastName}</h5>
+                            <p class="text-gray-400 text-sm">${msg.email}</p>
+                        </div>
+                        <span class="text-xs text-gray-500">${new Date(msg.timestamp).toLocaleDateString()}</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">${msg.message.substring(0, 100)}${msg.message.length > 100 ? '...' : ''}</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs text-purple-400">${msg.interest}</span>
+                        ${msg.status === 'unread' ? '<span class="bg-blue-600 text-white text-xs px-2 py-1 rounded-full">Yangi</span>' : '<span class="text-gray-500 text-xs">O\'qilgan</span>'}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function selectMessage(messageId) {
+            selectedMessage = messages.find(msg => msg.id === messageId);
+            if (!selectedMessage) return;
+            
+            // Update selected message info
+            const messageInfo = document.getElementById('selectedMessageInfo');
+            messageInfo.innerHTML = `
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h5 class="text-white font-semibold">${selectedMessage.firstName} ${selectedMessage.lastName}</h5>
+                        <p class="text-gray-400 text-sm">${selectedMessage.email}</p>
+                        <p class="text-gray-400 text-sm">${selectedMessage.phone}</p>
+                    </div>
+                    <span class="text-xs text-gray-500">${new Date(selectedMessage.timestamp).toLocaleString()}</span>
+                </div>
+                <div class="mt-2">
+                    <p class="text-gray-300 text-sm"><span class="text-purple-400">Qiziqish:</span> ${selectedMessage.interest}</p>
+                </div>
+            `;
+            
+            // Load chat history
+            loadChatHistory(messageId);
+        }
+
+        function loadChatHistory(messageId) {
+            const chatMessages = document.getElementById('chatMessages');
+            const history = chatHistory[messageId] || [];
+            
+            if (history.length === 0) {
+                // Show original message
+                chatMessages.innerHTML = `
+                    <div class="flex justify-start mb-2">
+                        <div class="bg-gray-700 p-3 rounded-lg max-w-xs">
+                            <p class="text-white text-sm">${selectedMessage.message}</p>
+                            <p class="text-gray-400 text-xs mt-1">${new Date(selectedMessage.timestamp).toLocaleString()}</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                chatMessages.innerHTML = history.map(msg => `
+                    <div class="flex ${msg.sender === 'admin' ? 'justify-end' : 'justify-start'} mb-2">
+                        <div class="bg-${msg.sender === 'admin' ? 'purple-600' : 'gray-700'} p-3 rounded-lg max-w-xs">
+                            <p class="text-white text-sm">${msg.text}</p>
+                            <p class="text-gray-300 text-xs mt-1">${new Date(msg.timestamp).toLocaleString()}</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function sendReply() {
+            const replyText = document.getElementById('replyMessage').value.trim();
+            if (!replyText || !selectedMessage) return;
+            
+            // Add to chat history
+            if (!chatHistory[selectedMessage.id]) {
+                chatHistory[selectedMessage.id] = [];
+            }
+            
+            chatHistory[selectedMessage.id].push({
+                sender: 'admin',
+                text: replyText,
+                timestamp: new Date().toISOString()
+            });
+            
+            // Save to localStorage
+            localStorage.setItem('chatHistory', JSON.stringify(chatHistory));
+            
+            // Update UI
+            loadChatHistory(selectedMessage.id);
+            document.getElementById('replyMessage').value = '';
+            
+            showNotification('Javob yuborildi!', 'success');
+        }
+
+        function markAsRead() {
+            if (!selectedMessage) return;
+            
+            // Mark message as read
+            const messageIndex = messages.findIndex(msg => msg.id === selectedMessage.id);
+            if (messageIndex !== -1) {
+                messages[messageIndex].status = 'read';
+                localStorage.setItem('contactMessages', JSON.stringify(messages));
+                loadMessages();
+                showNotification('Xabar o\'qilgan deb belgilandi', 'success');
+            }
+        }
+        let zones = JSON.parse(localStorage.getItem('coworkingZones')) || [
+            { id: 1, name: "Ochiq Ishxona", price: 25, seats: 20, status: "active" },
+            { id: 2, name: "VR Uchrashuv Xonasi", price: 75, seats: 10, status: "active" },
+            { id: 3, name: "Shaxsiy Ofis", price: 150, seats: 4, status: "maintenance" }
+        ];
+
+        let subscribers = [
+            { id: 1, name: "John Doe", email: "john@example.com", phone: "+1234567890", plan: "Tech Starter", start: "2024-01-01", end: "2024-12-31", status: "active" },
+            { id: 2, name: "Jane Smith", email: "jane@example.com", phone: "+0987654321", plan: "Innovator Pro", start: "2024-02-01", end: "2025-01-31", status: "active" }
+        ];
+
+        // Save zones to localStorage
+        function saveZonesToStorage() {
+            localStorage.setItem('coworkingZones', JSON.stringify(zones));
+        }
+
+        // Tab management
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Remove active state from all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('text-purple-400', 'border-b-2', 'border-purple-400', 'font-semibold');
+                btn.classList.add('text-gray-400');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName + 'Tab').classList.remove('hidden');
+            
+            // Add active state to clicked button
+            event.target.classList.remove('text-gray-400');
+            event.target.classList.add('text-purple-400', 'border-b-2', 'border-purple-400', 'font-semibold');
+            
+            // Load data for the tab
+            loadTabData(tabName);
+        }
+
+        function loadTabData(tabName) {
+            switch(tabName) {
+                case 'users':
+                    loadUsers();
+                    break;
+                case 'bookings':
+                    loadBookings();
+                    break;
+                case 'zones':
+                    loadZones();
+                    break;
+                case 'subscribers':
+                    loadSubscribers();
+                    break;
+                case 'messages':
+                    loadMessages();
+                    break;
+            }
+        }
+
+        function loadUsers() {
+            const tbody = document.getElementById('usersTableBody');
+            tbody.innerHTML = users.map(user => `
+                <tr class="border-b border-gray-700 hover:bg-gray-800/50 transition">
+                    <td class="p-3 text-white">${user.id}</td>
+                    <td class="p-3 text-white">${user.name}</td>
+                    <td class="p-3 text-white">${user.email}</td>
+                    <td class="p-3 text-white">${user.phone}</td>
+                    <td class="p-3">
+                        <span class="px-2 py-1 rounded-full text-xs ${user.status === 'active' ? 'bg-green-600' : 'bg-red-600'}">
+                            ${user.status === 'active' ? 'Faol' : 'Faol emas'}
+                        </span>
+                    </td>
+                    <td class="p-3">
+                        <button onclick="editUser(${user.id})" class="text-blue-400 hover:text-blue-300 mr-2">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button onclick="deleteUser(${user.id})" class="text-red-400 hover:text-red-300">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function loadBookings() {
+            const tbody = document.getElementById('bookingsTableBody');
+            tbody.innerHTML = bookings.map(booking => `
+                <tr class="border-b border-gray-700 hover:bg-gray-800/50 transition">
+                    <td class="p-3 text-white">${booking.id}</td>
+                    <td class="p-3 text-white">${booking.user}</td>
+                    <td class="p-3 text-white">${booking.zone}</td>
+                    <td class="p-3 text-white">${booking.date}</td>
+                    <td class="p-3 text-white">${booking.time}</td>
+                    <td class="p-3 text-white font-semibold">${booking.price}</td>
+                    <td class="p-3">
+                        <span class="px-2 py-1 rounded-full text-xs ${
+                            booking.status === 'confirmed' ? 'bg-green-600' : 
+                            booking.status === 'pending' ? 'bg-yellow-600' : 'bg-red-600'
+                        }">
+                            ${booking.status === 'confirmed' ? 'Tasdiqlangan' : 
+                              booking.status === 'pending' ? 'Kutilmoqda' : 'Bekor qilingan'}
+                        </span>
+                    </td>
+                    <td class="p-3">
+                        <button onclick="confirmBooking(${booking.id})" class="text-green-400 hover:text-green-300 mr-2">
+                            <i class="fas fa-check"></i>
+                        </button>
+                        <button onclick="cancelBooking(${booking.id})" class="text-red-400 hover:text-red-300">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function loadZones() {
+            const zonesList = document.getElementById('zonesList');
+            zonesList.innerHTML = zones.map(zone => `
+                <div class="bg-gray-800/50 p-4 rounded-lg border border-purple-500/30 mb-3">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h5 class="text-white font-semibold">${zone.name}</h5>
+                            <p class="text-gray-400 text-sm">Narx: $${zone.price}/soat | O'rindiqlar: ${zone.seats}</p>
+                            <span class="px-2 py-1 rounded-full text-xs ${
+                                zone.status === 'active' ? 'bg-green-600' : 
+                                zone.status === 'maintenance' ? 'bg-yellow-600' : 'bg-red-600'
+                            }">
+                                ${zone.status === 'active' ? 'Faol' : 
+                                  zone.status === 'maintenance' ? 'Ta\'mirlash' : 'Yopiq'}
+                            </span>
+                        </div>
+                        <div>
+                            <button onclick="editZone(${zone.id})" class="text-blue-400 hover:text-blue-300 mr-2">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button onclick="deleteZone(${zone.id})" class="text-red-400 hover:text-red-300">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadSubscribers() {
+            const tbody = document.getElementById('subscribersTableBody');
+            tbody.innerHTML = subscribers.map(sub => `
+                <tr class="border-b border-gray-700 hover:bg-gray-800/50 transition">
+                    <td class="p-3 text-white">${sub.id}</td>
+                    <td class="p-3 text-white">${sub.name}</td>
+                    <td class="p-3 text-white">${sub.email}</td>
+                    <td class="p-3 text-white">${sub.phone}</td>
+                    <td class="p-3 text-white">${sub.plan}</td>
+                    <td class="p-3 text-white">${sub.start}</td>
+                    <td class="p-3 text-white">${sub.end}</td>
+                    <td class="p-3">
+                        <span class="px-2 py-1 rounded-full text-xs ${sub.status === 'active' ? 'bg-green-600' : 'bg-red-600'}">
+                            ${sub.status === 'active' ? 'Faol' : 'Faol emas'}
+                        </span>
+                    </td>
+                    <td class="p-3">
+                        <button onclick="editSubscriber(${sub.id})" class="text-blue-400 hover:text-blue-300 mr-2">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button onclick="cancelSubscription(${sub.id})" class="text-red-400 hover:text-red-300">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Zone form handling
+        document.getElementById('zoneForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const zoneId = document.getElementById('zoneId').value;
+            const zoneData = {
+                name: document.getElementById('zoneName').value,
+                price: parseInt(document.getElementById('zonePrice').value),
+                seats: parseInt(document.getElementById('zoneSeats').value),
+                status: document.getElementById('zoneStatus').value
+            };
+            
+            if (zoneId) {
+                // Edit existing zone
+                const index = zones.findIndex(z => z.id == zoneId);
+                if (index !== -1) {
+                    zones[index] = { ...zones[index], ...zoneData };
+                }
+            } else {
+                // Add new zone
+                zones.push({ id: zones.length + 1, ...zoneData });
+            }
+            
+            saveZonesToStorage();
+            this.reset();
+            loadZones();
+            updateStats();
+            showNotification('Zona muvaffaqiyatli saqlandi!', 'success');
+        });
+
+        function editUser(id) {
+            const user = users.find(u => u.id === id);
+            if (user) {
+                showNotification(`Foydalanuvchi tahrirlash: ${user.name}`, 'info');
+                // In real app, this would open an edit modal
+            }
+        }
+
+        function deleteUser(id) {
+            if (confirm('Rostdan ham bu foydalanuvchini o\'chirmoqchimisiz?')) {
+                users = users.filter(u => u.id !== id);
+                loadUsers();
+                updateStats();
+                showNotification('Foydalanuvchi o\'chirildi', 'info');
+            }
+        }
+
+        function editSubscriber(id) {
+            const subscriber = subscribers.find(s => s.id === id);
+            if (subscriber) {
+                showNotification(`Obunachi tahrirlash: ${subscriber.name}`, 'info');
+                // In real app, this would open an edit modal
+            }
+        }
+
+        function cancelSubscription(id) {
+            if (confirm('Rostdan ham bu obunani bekor qilmoqchimisiz?')) {
+                const subscriber = subscribers.find(s => s.id === id);
+                if (subscriber) {
+                    subscriber.status = 'cancelled';
+                    loadSubscribers();
+                    updateStats();
+                    showNotification('Obuna bekor qilindi', 'info');
+                }
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('totalUsers').textContent = users.length;
+            document.getElementById('totalBookings').textContent = bookings.length;
+            document.getElementById('totalSubscribers').textContent = subscribers.filter(s => s.status === 'active').length;
+            
+            // Calculate daily revenue
+            const dailyRevenue = bookings.reduce((sum, booking) => {
+                if (booking.status === 'confirmed') {
+                    const price = parseInt(booking.price.replace('$', ''));
+                    return sum + price;
+                }
+                return sum;
+            }, 0);
+            document.getElementById('dailyRevenue').textContent = `$${dailyRevenue}`;
+        }
+
+        function editZone(id) {
+            const zone = zones.find(z => z.id === id);
+            if (zone) {
+                document.getElementById('zoneId').value = zone.id;
+                document.getElementById('zoneName').value = zone.name;
+                document.getElementById('zonePrice').value = zone.price;
+                document.getElementById('zoneSeats').value = zone.seats;
+                document.getElementById('zoneStatus').value = zone.status;
+            }
+        }
+
+        function deleteZone(id) {
+            if (confirm('Rostdan ham bu zonani o\'chirmoqchimisiz?')) {
+                zones = zones.filter(z => z.id !== id);
+                saveZonesToStorage();
+                loadZones();
+                showNotification('Zona o\'chirildi', 'info');
+            }
+        }
+
+        function confirmBooking(id) {
+            const booking = bookings.find(b => b.id === id);
+            if (booking) {
+                booking.status = 'confirmed';
+                loadBookings();
+                updateStats();
+                showNotification('Bron tasdiqlandi', 'success');
+            }
+        }
+
+        function cancelBooking(id) {
+            const booking = bookings.find(b => b.id === id);
+            if (booking) {
+                booking.status = 'cancelled';
+                loadBookings();
+                updateStats();
+                showNotification('Bron bekor qilindi', 'info');
+            }
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg max-w-sm transform transition-all duration-300 translate-x-full`;
+            
+            const colors = {
+                success: 'bg-green-600',
+                error: 'bg-red-600',
+                info: 'bg-blue-600'
+            };
+            
+            notification.classList.add(colors[type] || colors.info);
+            notification.innerHTML = `
+                <div class="flex items-center text-white">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'} mr-3"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        function logout() {
+            if (confirm('Admin paneldan chiqishni xohlaysizmi?')) {
+                window.location.href = 'index.html';
+            }
+        }
+
+        // Initialize dashboard
+        function initializeDashboard() {
+            updateStats();
+            // Load initial tab data
+            loadUsers();
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', initializeDashboard);
+    </script>
+</body>
+</html>

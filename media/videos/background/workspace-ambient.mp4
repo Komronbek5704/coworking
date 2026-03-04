@@ -1,0 +1,12 @@
+# This is a placeholder file for the workspace ambient video
+# Replace this with your actual workspace ambient video file
+# File should be named: workspace-ambient.mp4
+# Recommended specifications:
+# - Resolution: 1920x1080
+# - Format: MP4 (H.264)
+# - Duration: 10-30 seconds (looped)
+# - Frame Rate: 24fps
+# - Bitrate: 2-4 Mbps
+
+# For now, the Mixkit video will be used as fallback
+# Original URL: https://assets.mixkit.co/videos/preview/mixkit-people-in-a-co-working-space-4265-large.mp4
